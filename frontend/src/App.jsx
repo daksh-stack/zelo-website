@@ -16,6 +16,7 @@ const InsightDetail = lazy(() =>
   import('./pages/Insights').then((m) => ({ default: m.InsightDetail })),
 );
 const Contact = lazy(() => import('./pages/Contact').then((m) => ({ default: m.Contact })));
+const Demo = lazy(() => import('./pages/Demo').then((m) => ({ default: m.Demo })));
 const Privacy = lazy(() => import('./pages/Legal').then((m) => ({ default: m.Privacy })));
 const Terms = lazy(() => import('./pages/Legal').then((m) => ({ default: m.Terms })));
 
@@ -28,14 +29,14 @@ function ScrollToTop() {
 }
 
 function NotFound() {
-  usePageMeta('Page not found — Zelo', 'The page you are looking for does not exist.', '/404');
+  usePageMeta('Page not found — ZeloAI', 'The page you are looking for does not exist.', '/404');
   return (
     <section className="page-hero">
       <div className="site-wrap">
         <p className="site-eyebrow">404</p>
         <h1 style={{ maxWidth: 720 }}>This page does not exist.</h1>
         <p className="site-lede">
-          The link may be old or mistyped. Head back home, or explore what Zelo builds for service
+          The link may be old or mistyped. Head back home, or explore what ZeloAI builds for service
           businesses.
         </p>
         <div className="site-cta-row" style={{ marginTop: 30 }}>
@@ -62,6 +63,7 @@ export default function App() {
             <Route path="/work/:slug" element={<WorkDetail />} />
             <Route path="/insights" element={<Insights />} />
             <Route path="/insights/:slug" element={<InsightDetail />} />
+            <Route path="/demo" element={<Demo />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/privacy" element={<Privacy />} />
             <Route path="/terms" element={<Terms />} />

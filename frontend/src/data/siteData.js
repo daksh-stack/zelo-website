@@ -409,3 +409,41 @@ export const readingTime = (articleItem) => {
     .split(/\s+/).length;
   return Math.max(1, Math.round(words / 200));
 };
+
+/* Case studies + stats as published on Daksh's reference site
+   (zelo-ai-snowy.vercel.app) — reused at his direction. */
+export const CASE_STUDIES = [
+  {
+    industry: 'Real Estate Brokerage',
+    title: 'PropTech AI Assistant',
+    bottleneck: 'Manual lead qualification was taking 6+ hours daily. 70% of inbound buyers went cold before first contact.',
+    solution: 'Built a custom AI voice agent + WhatsApp bot that qualifies leads in under 5 seconds, books viewings automatically, and syncs directly with their CRM.',
+    metrics: [['+340%', 'Qualified Leads'], ['4.2s', 'Avg Response Time'], ['6 hrs/day', 'Human Time Saved'], ['92%', 'Qualification Rate']],
+    tech: ['OpenAI', 'Twilio Voice', 'Next.js', 'Supabase'],
+  },
+  {
+    industry: 'Fitness & Health Coaching',
+    title: 'FitScale SaaS Platform',
+    bottleneck: 'Coaching business stuck on manual spreadsheets and DMs. Inability to scale past 50 clients without administrative burnout.',
+    solution: 'Developed a full-stack web and mobile application with automated workout plans, Stripe recurring billing, and client progress dashboard.',
+    metrics: [['2.1×', 'Monthly Revenue'], ['200+', 'Active Subscribers'], ['0', 'Manual Scheduling'], ['4.8★', 'App Store Rating']],
+    tech: ['React Native', 'Node.js', 'Stripe', 'PostgreSQL'],
+  },
+  {
+    industry: 'E-Commerce & D2C',
+    title: 'LeadFlow Meta Engine',
+    bottleneck: 'Spending $5,000/month on Meta ads with $18 CPL and zero instant follow-up sequences. Over 65% abandoned checkout.',
+    solution: 'Restructured full-funnel ad creatives, implemented high-intent quiz funnels, and connected automated WhatsApp + SMS conversion flows.',
+    metrics: [['$4.20', 'Optimized CPL'], ['3.8×', 'Blended ROAS'], ['150+', 'Qualified Leads/Mo'], ['62%', 'Message Reply Rate']],
+    tech: ['Meta Graph API', 'Make.com', 'WhatsApp Business', 'Klaviyo'],
+  },
+];
+
+export const STATS = [
+  ['50+', 'Platforms Delivered'],
+  ['3.4×', 'Average Meta ROAS'],
+  ['40+', 'Hours Saved Weekly'],
+  ['98%', 'Client Satisfaction'],
+];
+
+export const CONTACT_EMAIL = 'partners@zeloai.com';

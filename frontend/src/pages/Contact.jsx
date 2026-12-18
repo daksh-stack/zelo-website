@@ -1,209 +1,181 @@
-import { useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
-import { CalendarCheck, Check, Copy, Send } from 'lucide-react';
+import { useMemo, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { usePageMeta } from '../components/usePageMeta';
+import { CONTACT_EMAIL } from '../data/siteData';
 
-const SERVICE_OPTIONS = [
-  ['ai-automation', 'AI Automation'],
-  ['websites-apps', 'Websites & Apps'],
-  ['meta-ads', 'Instagram & Facebook Ads'],
-  ['other', 'Something else / not sure yet'],
+const TIMES = ['10:00 AM', '11:30 AM', '02:00 PM', '03:30 PM', '05:00 PM'];
+const REVENUE = ['Pre-revenue', '$1K - $10K / month', '$10K - $50K / month', '$50K - $200K / month', '$200K+ / month'];
+const BOTTLENECKS = [
+  'Slow lead qualification & manual follow-up (Need AI Agent)',
+  'Outdated or missing platform (Need Custom Web/App)',
+  'Leaky ad spend / high CPL (Need Meta Ads Engine)',
+  'Full unified system (AI Agents + App + Meta Pipeline)',
+  'Other custom requirement',
 ];
-const BUDGET_OPTIONS = [
-  ['', 'Prefer not to say'],
-  ['under-50k', 'Under ₹50,000'],
-  ['50k-1l', '₹50,000 – ₹1,00,000'],
-  ['1l-3l', '₹1,00,000 – ₹3,00,000'],
-  ['over-3l', 'Over ₹3,00,000'],
-  ['not-sure', 'Not sure yet'],
-];
+const SERVICE_MAP = {
+  'ai-automation': BOTTLENECKS[0],
+  'websites-apps': BOTTLENECKS[1],
+  'meta-ads': BOTTLENECKS[2],
+};
 
 export function Contact() {
-  usePageMeta(
-    'Contact Zelo — Book a Free 30-Minute Call',
-    'Tell us how your business handles enquiries today and book a free 30-minute call with Zelo.',
-    '/contact',
-  );
+  usePageMeta('Book Your Free Growth Audit — ZeloAI', 'Book a free 30-minute strategy audit with ZeloAI.', '/contact');
   const [params] = useSearchParams();
-  const preselected = SERVICE_OPTIONS.some(([v]) => v === params.get('service'))
-    ? params.get('service')
-    : 'ai-automation';
-
+  const days = useMemo(() => {
+    const out = [];
+    const d = new Date();
+    while (out.length < 7) {
+      d.setDate(d.getDate() + 1);
+      if (d.getDay() !== 0) out.push(new Date(d));
+    }
+    return out;
+  }, []);
+  const [day, setDay] = useState(0);
+  const [time, setTime] = useState(TIMES[1]);
   const [form, setForm] = useState({
-    name: '', email: '', company: '', service: preselected, budget: '', message: '',
-    consent: false, website: '',
+    name: '', email: '', company: '', revenue: REVENUE[1],
+    bottleneck: SERVICE_MAP[params.get('service')] || BOTTLENECKS[3], note: '', website: '',
   });
   const [errors, setErrors] = useState({});
-  const [state, setState] = useState('idle'); // idle | ready | copied
-  const [serverMessage, setServerMessage] = useState('');
+  const [done, setDone] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const set = (k) => (e) => setForm({ ...form, [k]: e.target.value });
 
-  const update = (field) => (e) => {
-    const value = field === 'consent' ? e.target.checked : e.target.value;
-    setForm((f) => ({ ...f, [field]: value }));
-    setErrors((err) => ({ ...err, [field]: undefined }));
-  };
+  const selectedLabel = `${days[day].toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' })} at ${time}`;
+  const enquiryText = [
+    `Free Growth Audit booking request`,
+    `Slot: ${selectedLabel} (30 min video call)`,
+    `Name: ${form.name}`,
+    `Work email: ${form.email}`,
+    form.company && `Company / Website: ${form.company}`,
+    `Current monthly revenue: ${form.revenue}`,
+    `Primary bottleneck: ${form.bottleneck}`,
+    form.note && `Goal: ${form.note}`,
+  ].filter(Boolean).join('\n');
 
-  const validate = () => {
-    const err = {};
-    if (form.name.trim().length < 2) err.name = 'Please enter your name.';
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(form.email.trim())) err.email = 'Please enter a valid email address.';
-    if (form.message.trim().length < 10) err.message = 'Tell us a little about what you need (at least 10 characters).';
-    if (!form.consent) err.consent = 'Please confirm we may reply to your enquiry.';
-    setErrors(err);
-    return Object.keys(err).length === 0;
-  };
-
-  const enquiryText = () => {
-    const serviceLabel = SERVICE_OPTIONS.find(([v]) => v === form.service)?.[1] || form.service;
-    const budgetLabel = BUDGET_OPTIONS.find(([v]) => v === form.budget)?.[1];
-    return [
-      'Hi Zelo, I would like to discuss a project.',
-      '',
-      `Name: ${form.name.trim()}`,
-      `Email: ${form.email.trim()}`,
-      form.company.trim() ? `Company: ${form.company.trim()}` : null,
-      `Interested in: ${serviceLabel}`,
-      form.budget ? `Budget range: ${budgetLabel}` : null,
-      '',
-      form.message.trim(),
-    ].filter(Boolean).join('\n');
-  };
-
-  const onSubmit = (e) => {
+  const submit = (e) => {
     e.preventDefault();
-    if (form.website) return; // honeypot tripped
-    if (!validate()) return;
-    // Frontend-only for now: no server receives this yet. We prepare the
-    // enquiry so the visitor can copy and send it via WhatsApp or email.
-    setState('ready');
-    setServerMessage(
-      'Online submission is coming soon — your enquiry has NOT been sent yet. Copy it below and paste it into WhatsApp or email to reach us today.',
-    );
+    if (form.website) return; // honeypot
+    const errs = {};
+    if (!form.name.trim()) errs.name = 'Please enter your name.';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) errs.email = 'Please enter a valid work email.';
+    setErrors(errs);
+    if (Object.keys(errs).length) return;
+    setDone(true);
+    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Free Growth Audit — ' + form.name)}&body=${encodeURIComponent(enquiryText)}`;
   };
 
-  const copyEnquiry = async () => {
-    try {
-      await navigator.clipboard.writeText(enquiryText());
-      setState('copied');
-      setServerMessage('Copied. Paste it into WhatsApp or an email and send it to Zelo — we will reply to the email address in your message.');
-    } catch {
-      setState('ready');
-      setServerMessage('Copying was blocked by your browser. Select the enquiry text below and copy it manually.');
-    }
+  const copy = async () => {
+    try { await navigator.clipboard.writeText(enquiryText); setCopied(true); }
+    catch { setCopied(false); }
   };
 
   return (
     <>
       <section className="page-hero">
         <div className="site-wrap">
-          <p className="site-eyebrow">Contact</p>
-          <h1 style={{ maxWidth: 820 }}>Let’s look at where your leads are leaking.</h1>
-          <p className="site-lede">
-            Tell us how enquiries reach you today and what happens next. Online submission is
-            coming soon — for now the form prepares your enquiry to copy into WhatsApp or email.
-          </p>
+          <p className="site-eyebrow">30-Minute Free Strategy Audit</p>
+          <h1>Book Your Free <span className="accent">Growth Audit</span></h1>
+          <p className="site-lede">30 minutes. Zero fluff. We’ll audit your current systems and show you exactly where AI agents, a modern platform, and Meta ads can 3× your pipeline.</p>
         </div>
       </section>
-
-      <section className="site-section site-section--line" style={{ paddingTop: 24 }}>
-        <div className="site-wrap two-col">
-          <div>
-            <div className="card">
-              <span className="flow-icon" style={{ marginBottom: 16 }}><CalendarCheck size={19} /></span>
-              <h3>What happens next</h3>
-              <ul className="check-list">
-                {[
-                  'We read your enquiry and reply by email.',
-                  'On the call, we map your current lead journey together.',
-                  'You get a clear recommendation: what to build first, scope and timeline.',
-                  'If we are not the right fit, we will say so plainly.',
-                ].map((t) => <li key={t}><Check size={18} /> {t}</li>)}
-              </ul>
-            </div>
-          </div>
-
-          <form className="card" onSubmit={onSubmit} noValidate aria-label="Enquiry form">
-            <h2 style={{ fontSize: '1.4rem', marginBottom: 24 }}>Send an enquiry</h2>
-
-            {(state === 'ready' || state === 'copied') && (
-              <div className="form-alert form-alert--ok" role="status" style={{ marginBottom: 20 }}>
-                {serverMessage}
-                <textarea
-                  readOnly
-                  rows={8}
-                  value={enquiryText()}
-                  aria-label="Your enquiry text, ready to copy"
-                  style={{ width: '100%', marginTop: 14, fontFamily: 'var(--font-mono)', fontSize: '.85rem' }}
-                  onFocus={(e) => e.target.select()}
-                />
-                <button type="button" className="btn btn-primary" style={{ marginTop: 12 }} onClick={copyEnquiry}>
-                  <Copy size={16} /> {state === 'copied' ? 'Copied — copy again' : 'Copy enquiry'}
+      <section style={{ paddingBottom: 80 }}>
+        <div className="site-wrap demo-grid">
+          <form className="card" onSubmit={submit} noValidate>
+            <h3 style={{ marginBottom: 6 }}>Step 1: Select Date &amp; Time Slot</h3>
+            <p style={{ marginBottom: 18 }}>30 min video call</p>
+            <div className="slot-days" role="radiogroup" aria-label="Select date">
+              {days.map((d, i) => (
+                <button type="button" key={d.toISOString()} className={`slot-day${day === i ? ' active' : ''}`}
+                  onClick={() => setDay(i)} aria-checked={day === i} role="radio">
+                  <small>{d.toLocaleDateString('en-US', { weekday: 'short' })}</small>{d.getDate()}
                 </button>
+              ))}
+            </div>
+            <div className="slot-times" role="radiogroup" aria-label="Select time">
+              {TIMES.map((t) => (
+                <button type="button" key={t} className={`slot-time${time === t ? ' active' : ''}`}
+                  onClick={() => setTime(t)} aria-checked={time === t} role="radio">{t}</button>
+              ))}
+            </div>
+            <p className="notice" style={{ marginBottom: 28 }}>Selected: <strong>{selectedLabel}</strong></p>
+
+            <h3 style={{ marginBottom: 18 }}>Step 2: Quick Business Qualification</h3>
+            <div className="field">
+              <label htmlFor="name">Your Name *</label>
+              <input id="name" value={form.name} onChange={set('name')} autoComplete="name" />
+              {errors.name && <span className="err">{errors.name}</span>}
+            </div>
+            <div className="field">
+              <label htmlFor="email">Work Email *</label>
+              <input id="email" type="email" value={form.email} onChange={set('email')} autoComplete="email" />
+              {errors.email && <span className="err">{errors.email}</span>}
+            </div>
+            <div className="field">
+              <label htmlFor="company">Company / Website</label>
+              <input id="company" value={form.company} onChange={set('company')} autoComplete="organization" />
+            </div>
+            <div className="field">
+              <label htmlFor="revenue">Current Monthly Revenue</label>
+              <select id="revenue" value={form.revenue} onChange={set('revenue')}>
+                {REVENUE.map((r) => <option key={r}>{r}</option>)}
+              </select>
+            </div>
+            <div className="field">
+              <label htmlFor="bottleneck">Primary Bottleneck to Solve</label>
+              <select id="bottleneck" value={form.bottleneck} onChange={set('bottleneck')}>
+                {BOTTLENECKS.map((b) => <option key={b}>{b}</option>)}
+              </select>
+            </div>
+            <div className="field">
+              <label htmlFor="note">Brief Note on Your Goal (Optional)</label>
+              <textarea id="note" rows="3" value={form.note} onChange={set('note')} />
+            </div>
+            <input type="text" value={form.website} onChange={set('website')} tabIndex="-1" autoComplete="off"
+              aria-hidden="true" style={{ position: 'absolute', left: '-9999px', opacity: 0 }} />
+            <button className="btn btn-primary" type="submit" style={{ width: '100%', justifyContent: 'center' }}>
+              Confirm &amp; Book Free Audit ↗
+            </button>
+            <p style={{ color: 'var(--muted-2)', fontSize: '.88rem', textAlign: 'center', marginTop: 14 }}>
+              No sales pressure. Your email app will open with the booking details prefilled — just press send.
+            </p>
+            {done && (
+              <div className="success-box" role="status">
+                <strong>Almost done.</strong> We opened your email app with your audit request for {selectedLabel}.
+                If it didn’t open, copy the details and email <a href={`mailto:${CONTACT_EMAIL}`} style={{ color: 'var(--orange-hover)', fontWeight: 600 }}>{CONTACT_EMAIL}</a>.
+                <div style={{ marginTop: 12 }}>
+                  <button type="button" className="btn btn-ghost btn-sm" onClick={copy}>{copied ? 'Copied ✓' : 'Copy enquiry'}</button>
+                </div>
               </div>
             )}
-
-            <div className="form-grid">
-              <div className="field">
-                <label htmlFor="name">Your name</label>
-                <input id="name" name="name" autoComplete="name" value={form.name} onChange={update('name')} aria-invalid={!!errors.name} />
-                {errors.name && <span className="err">{errors.name}</span>}
-              </div>
-              <div className="field">
-                <label htmlFor="email">Email</label>
-                <input id="email" name="email" type="email" autoComplete="email" value={form.email} onChange={update('email')} aria-invalid={!!errors.email} />
-                {errors.email && <span className="err">{errors.email}</span>}
-              </div>
-              <div className="field">
-                <label htmlFor="company">Company <span>(optional)</span></label>
-                <input id="company" name="company" autoComplete="organization" value={form.company} onChange={update('company')} />
-              </div>
-              <div className="field">
-                <label htmlFor="service">I’m interested in</label>
-                <select id="service" name="service" value={form.service} onChange={update('service')}>
-                  {SERVICE_OPTIONS.map(([v, label]) => <option key={v} value={v}>{label}</option>)}
-                </select>
-              </div>
-              <div className="field full">
-                <label htmlFor="budget">Budget range <span>(optional)</span></label>
-                <select id="budget" name="budget" value={form.budget} onChange={update('budget')}>
-                  {BUDGET_OPTIONS.map(([v, label]) => <option key={label} value={v}>{label}</option>)}
-                </select>
-              </div>
-              <div className="field full">
-                <label htmlFor="message">What are you trying to fix or build?</label>
-                <textarea
-                  id="message" name="message" rows={6} value={form.message}
-                  onChange={update('message')} aria-invalid={!!errors.message}
-                  placeholder="e.g. We get enquiries from Instagram ads but replies take hours and most leads go cold…"
-                />
-                {errors.message && <span className="err">{errors.message}</span>}
-              </div>
-              {/* Honeypot: hidden from people, catches simple bots */}
-              <div className="honeypot" aria-hidden="true">
-                <label htmlFor="website">Website</label>
-                <input id="website" name="website" tabIndex={-1} autoComplete="off" value={form.website} onChange={update('website')} />
-              </div>
-              <div className="field full">
-                <label className="consent">
-                  <input type="checkbox" checked={form.consent} onChange={update('consent')} />
-                  <span>
-                    I agree that Zelo may use these details to reply to my enquiry, as described in
-                    the <Link to="/privacy" style={{ color: 'var(--accent)' }}>Privacy Policy</Link>.
-                  </span>
-                </label>
-                {errors.consent && <span className="err">{errors.consent}</span>}
-              </div>
-            </div>
-
-            <button
-              type="submit"
-              className="btn btn-primary"
-              style={{ marginTop: 26, width: '100%', justifyContent: 'center' }}
-              
-            >
-              <>Prepare my enquiry <Send size={16} /></>
-            </button>
           </form>
+
+          <div style={{ display: 'grid', gap: 22 }}>
+            <article className="card">
+              <h3 style={{ fontSize: '1.5rem', marginBottom: 20 }}>What Happens On The Call</h3>
+              {[
+                ['01', 'Bottleneck Mapping (15 Mins)', 'We analyze your current lead flow, manual response delays, and ad efficiency.'],
+                ['02', 'Custom System Architecture (10 Mins)', 'Live walkthrough of the exact AI agent setup and high-converting app structure for your business.'],
+                ['03', 'Action Plan & ROI Projection (5 Mins)', 'No pressure or sales pitch—you leave with a clear roadmap whether we partner or not.'],
+              ].map(([n, t, d]) => (
+                <div key={n} style={{ display: 'flex', gap: 18, padding: '16px 0', borderTop: '1px solid var(--border-2)' }}>
+                  <span className="card-num" style={{ margin: 0 }}>{n}</span>
+                  <div><strong>{t}</strong><p>{d}</p></div>
+                </div>
+              ))}
+            </article>
+            <article className="card">
+              <p className="cat">Direct Channel</p>
+              <h3 style={{ marginTop: 8 }}>2h Response Time</h3>
+              <p>Prefer async or email conversation? Reach out directly at:</p>
+              <p style={{ marginTop: 10 }}><a href={`mailto:${CONTACT_EMAIL}`} style={{ color: 'var(--orange-hover)', fontWeight: 700, fontSize: '1.1rem' }}>{CONTACT_EMAIL}</a></p>
+            </article>
+            <div className="stats" style={{ gridTemplateColumns: 'repeat(3,1fr)' }}>
+              <div className="stat"><b>50+</b><span>Builds</span></div>
+              <div className="stat"><b>3.4×</b><span>Avg ROAS</span></div>
+              <div className="stat"><b>7 Days</b><span>To Live</span></div>
+            </div>
+          </div>
         </div>
       </section>
     </>
