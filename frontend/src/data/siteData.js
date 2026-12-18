@@ -127,21 +127,94 @@ export const USE_CASES = [
 
 export const WORK = [
   {
-    slug: 'zelo-learning-platform',
-    label: 'Real product — built in-house',
-    title: 'Zelo Learning Platform',
+    slug: 'admitlead',
+    label: 'Selected project — AI product',
+    title: 'AdmitLead — AI Admissions Platform',
     summary:
-      'Our own learning product: structured roadmaps, daily tasks, XP and streaks, exam-rescue sessions and social study circles — a full-stack application we designed, built and run.',
+      'An AI admissions platform for education businesses: lead intelligence, next-best-action guidance and counsellor workflows in one product experience.',
     challenge:
-      'Learners rarely fail for lack of content; they fail for lack of a daily execution system. The product needed to turn a long-term goal into today’s tasks, keep momentum visible, and rescue students when an exam is close.',
+      'Admissions teams juggle enquiries from many channels, and follow-up quality depends on who happens to be free. The product needed to show, at a glance, which leads need attention and what to do next.',
     solution:
-      'A React web app backed by a FastAPI service and PostgreSQL: JWT authentication, role-based roadmaps, daily plans with XP rewards, streaks with freezes, progress tracking, exam-rescue topic planning, quick-revision and interview practice, and squad features for studying with friends.',
-    tech: ['React 19', 'Vite', 'FastAPI', 'PostgreSQL', 'SQLAlchemy', 'Alembic', 'JWT auth'],
+      'A TypeScript/React product build with a lead-intelligence profile, next-best-action engine, counsellor copilot views, omnichannel inbox and campaign tooling — designed as a premium, de-cluttered SaaS interface.',
+    tech: ['TypeScript', 'React', 'Vite', 'Tailwind CSS'],
     outcomes: [
-      'A working end-to-end product, not a prototype: auth, onboarding, dashboard, roadmaps, tasks, progress, exam rescue and social features.',
-      'The same engineering standards we bring to client systems: migrations, structured APIs, and a maintainable component architecture.',
+      'A complete multi-page product experience, deployed and publicly reachable.',
+      'Demonstrates the product thinking behind our AI Automation service: prioritise, recommend, act.',
     ],
-    cta: { label: 'Sign in to the platform', href: '/login' },
+    cta: { label: 'View live product', href: 'https://admitlead.vercel.app', external: true },
+    repo: 'https://github.com/daksh-stack/admitlead',
+  },
+  {
+    slug: 'civicsetu',
+    label: 'Selected project — Platform',
+    title: 'CivicSetu — Civic Engagement Platform',
+    summary:
+      'A civic engagement platform connecting citizens with local authorities: residents report real-world issues with photos, location and descriptions.',
+    challenge:
+      'Local issues go unreported or get lost between channels, and authorities receive reports with too little context to act on.',
+    solution:
+      'A Python platform where reports carry photo and location evidence, admins verify them before forwarding to the responsible authority, and contributors earn reward points for verified reports.',
+    tech: ['Python', 'Web platform', 'Photo + location reporting', 'Admin verification'],
+    outcomes: [
+      'Structured intake with evidence, instead of unstructured complaints.',
+      'A verification step that keeps report quality high before anything is forwarded.',
+    ],
+    cta: { label: 'View on GitHub', href: 'https://github.com/daksh-stack/CivicSetu', external: true },
+    repo: 'https://github.com/daksh-stack/CivicSetu',
+  },
+  {
+    slug: 'techsquarers',
+    label: 'Selected project — Company website',
+    title: 'TechSquarers — Company Website',
+    summary:
+      'The website for TechSquarers (techsquarers.com), an education company our founder co-founded — programs, course detail pages, testimonials and enquiry paths.',
+    challenge:
+      'A growing education brand needed a credible, fast website that explains programs clearly and turns visitors into enquiries.',
+    solution:
+      'A Django-powered site with admin-edited courses, testimonials and FAQs, program listing and detail pages, and a design system built for clarity and conversion.',
+    tech: ['Django', 'Python', 'Tailwind CSS', 'Alpine.js / htmx'],
+    outcomes: [
+      'Content the team can update themselves through the admin, no developer needed.',
+      'Program pages structured around the questions prospective customers actually ask.',
+    ],
+    cta: { label: 'Visit techsquarers.com', href: 'https://techsquarers.com', external: true },
+    repo: 'https://github.com/daksh-stack/Tech-Squarers',
+  },
+  {
+    slug: 'code-trackr',
+    label: 'Selected project — Browser extension',
+    title: 'Code-Trackr — Progress Tracking Extension',
+    summary:
+      'A Chrome extension that helps programmers keep track of their progress while solving questions on platforms like LeetCode, GeeksforGeeks and Codeforces.',
+    challenge:
+      'Practice is scattered across platforms, so progress is hard to see and easy to lose motivation over.',
+    solution:
+      'A JavaScript browser extension that tracks solving activity across coding platforms and surfaces progress in one place.',
+    tech: ['JavaScript', 'Chrome extension'],
+    outcomes: [
+      'One view of progress across multiple platforms.',
+      'A small, focused tool that does one job well.',
+    ],
+    cta: { label: 'View on GitHub', href: 'https://github.com/daksh-stack/Code-Trackr', external: true },
+    repo: 'https://github.com/daksh-stack/Code-Trackr',
+  },
+  {
+    slug: 'astro-hive',
+    label: 'Selected project — AI system',
+    title: 'AstroHive — AI Assistant for Space Missions',
+    summary:
+      'A smart AI assistant system for space missions, using OPEA-compliant microservices so rovers, satellites and Earth stations can work together.',
+    challenge:
+      'Mission components need to answer questions, summarise and raise alerts — including when connectivity is limited or offline.',
+    solution:
+      'Each part runs its own AI service for questions, summaries and alerts, with mission data and actions presented in a simple interface using real or simulated data.',
+    tech: ['AI microservices', 'OPEA-compliant design', 'Offline-capable agents'],
+    outcomes: [
+      'Distributed AI services that keep working without a constant connection.',
+      'The same agent-architecture thinking we apply to business automation.',
+    ],
+    cta: { label: 'View on GitHub', href: 'https://github.com/daksh-stack/astro-hive', external: true },
+    repo: 'https://github.com/daksh-stack/astro-hive',
   },
   {
     slug: 'lead-response-system',

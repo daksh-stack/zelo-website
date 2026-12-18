@@ -1,12 +1,12 @@
 /* ==========================================================
-   ZILO-AI DESIGN TOKENS — Anime Warrior × X/Grok Aesthetic
+   ZELO DESIGN TOKENS
    Version: 2.0.0
    ========================================================== */
 
 :root {
   /* ── BASE BACKGROUNDS ── */
   --bg-base:       #0C0E11;   /* deep ink — main canvas */
-  --bg-surface:    #111418;   /* surface 1 — card, sidebar */
+  --bg-surface:    #111418;   /* surface 1 — card */
   --bg-elevated:   #171B21;   /* surface 2 — hover, modal */
   --bg-overlay:    rgba(17, 20, 24, 0.92); /* toasts, floating */
 
@@ -14,7 +14,6 @@
   --border:        rgba(255, 255, 255, 0.07); /* hairline default */
   --border-subtle: rgba(255, 255, 255, 0.04);
   --border-accent: rgba(56, 189, 248, 0.35);  /* focused / active */
-  --border-warrior:rgba(220, 38, 38, 0.3);    /* streak / danger */
 
   /* ── TEXT ── */
   --text-primary:   #F1F3F5;   /* high-contrast body */
@@ -30,12 +29,11 @@
   --accent-glow:   rgba(56, 189, 248, 0.18);
   --accent-strong: #0EA5E9;
 
-  /* ── WARRIOR SECONDARY — Crimson Streak ── */
-  --streak:        #F97316;          /* fire orange — streak flame */
-  --streak-dim:    rgba(249, 115, 22, 0.12);
-  --streak-border: rgba(249, 115, 22, 0.3);
-  --rank:          #DC2626;          /* deep crimson — rank urgency */
-  --rank-dim:      rgba(220, 38, 38, 0.12);
+  /* ── WARM SECONDARY — orange accent ── */
+
+  /* warm accent */
+  --warm:          #F97316;
+  --warm-dim:      rgba(249, 115, 22, 0.12);
 
   /* ── SUCCESS — Mission Complete Emerald ── */
   --success:       #22C55E;
@@ -47,10 +45,7 @@
   --danger-dim:    rgba(239, 68, 68, 0.12);
   --danger-border: rgba(239, 68, 68, 0.3);
 
-  /* ── XP / LEVEL ── */
-  --xp:            #A78BFA;   /* soft violet for XP (subdued, not neon) */
-  --xp-dim:        rgba(167, 139, 250, 0.12);
-
+  
   /* ── TYPOGRAPHY ── */
   --font-ui:  'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', 'Cascadia Code', ui-monospace, 'Consolas', monospace;
@@ -65,7 +60,7 @@
   --text-2xl:  1.75rem;   /* 28px — page titles */
   --text-3xl:  2.25rem;   /* 36px — hero text */
 
-  /* ── RADIUS ── tight/sharp, X-like */
+  /* ── RADIUS ── tight/sharp */
   --radius-xs:   4px;
   --radius-sm:   6px;
   --radius-md:   8px;
@@ -92,15 +87,13 @@
   --shadow-lg:  0 8px 28px rgba(0,0,0,0.55), 0 4px 12px rgba(0,0,0,0.35);
   --shadow-xl:  0 16px 48px rgba(0,0,0,0.65), 0 8px 24px rgba(0,0,0,0.4);
 
-  /* ── TRANSITIONS ── decisive, not floaty */
+  /* ── TRANSITIONS ── decisive */
   --t-fast:   150ms ease;
   --t-base:   200ms ease;
   --t-smooth: 250ms cubic-bezier(0.4, 0, 0.2, 1);
 
   /* ── SIDEBAR ── */
-  --sidebar-width: 240px;
 
-  /* ── WARRIOR EDGE — geometric accent lines ── */
+  /* ── EDGE — geometric accent lines ── */
   --edge-accent: linear-gradient(180deg, var(--accent) 0%, transparent 100%);
-  --edge-warrior: linear-gradient(180deg, var(--streak) 0%, transparent 100%);
 }

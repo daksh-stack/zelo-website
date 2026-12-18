@@ -1,14 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /login
-Disallow: /register
-Disallow: /dashboard
-Disallow: /onboarding
-Disallow: /roadmap
-Disallow: /progress
-Disallow: /profile
-Disallow: /skill-path/
-Disallow: /squad
-Disallow: /exam-rescue/
 
 Sitemap: https://zelo.co.in/sitemap.xml

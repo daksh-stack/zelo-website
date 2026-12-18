@@ -23,8 +23,6 @@
 .site-links a:hover { color: var(--text-primary); background: var(--bg-elevated); }
 .site-links a.active { color: var(--accent); background: var(--accent-dim); }
 .site-nav-cta { display: flex; align-items: center; gap: 10px; margin-left: 8px; }
-.site-signin { color: var(--text-secondary); font-size: .92rem; font-weight: 550; padding: 8px 6px; }
-.site-signin:hover { color: var(--text-primary); }
 .site-burger { display: none; margin-left: auto; background: none; border: 1px solid var(--border); border-radius: 8px; color: var(--text-primary); width: 42px; height: 42px; place-items: center; }
 .site-mobile { display: none; }
 
