@@ -1,7 +1,69 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { usePageMeta } from '../components/usePageMeta';
 import { ARTICLES, HOME_FAQS, SERVICES, STATS, WORK, readingTime } from '../data/siteData';
+
+
+function AgentHub() {
+  const [reduced] = useState(() => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const [score, setScore] = useState(reduced ? 94 : 0);
+  const [timer, setTimer] = useState(reduced ? 4 : 0);
+  useEffect(() => {
+    if (reduced) return undefined;
+    const start = performance.now();
+    const id = setInterval(() => {
+      const cycle = ((performance.now() - start) / 1000) % 6; // 4s run + 2s hold
+      const t = Math.min(cycle, 4);
+      setTimer(t);
+      setScore(Math.round((t / 4) * 94));
+    }, 50);
+    return () => clearInterval(id);
+  }, [reduced]);
+  const inputs = ['Instagram Ad', 'Website Form', 'WhatsApp Message'];
+  const outputs = ['Meeting booked', 'CRM updated'];
+  return (
+    <div className="hub reveal" aria-label="Illustrative demo of the AI Agent Hub">
+      <div className="hub-head">
+        <div><h3>AI Agent Hub</h3><p>Autonomous Core</p></div>
+        <span className="score" aria-label={`Lead score ${score} out of 100`}>Score {score}/100</span>
+      </div>
+      <div className="hub-network" aria-hidden="true">
+        <div className="hub-col">
+          {inputs.map((label) => <div className="hub-node" key={label}>{label} <span>✓</span></div>)}
+        </div>
+        <svg className="hub-svg" viewBox="0 0 220 168" preserveAspectRatio="none" role="presentation">
+          <defs>
+            <path id="hub-in-0" d="M0,28 C70,28 80,84 110,84" />
+            <path id="hub-in-1" d="M0,84 L110,84" />
+            <path id="hub-in-2" d="M0,140 C70,140 80,84 110,84" />
+            <path id="hub-out-0" d="M110,84 C150,84 150,42 220,42" />
+            <path id="hub-out-1" d="M110,84 C150,84 150,126 220,126" />
+          </defs>
+          {['hub-in-0','hub-in-1','hub-in-2','hub-out-0','hub-out-1'].map((id) => (
+            <use key={id} href={`#${id}`} className="hub-path" />
+          ))}
+          {!reduced && ['hub-in-0','hub-in-1','hub-in-2','hub-out-0','hub-out-1'].map((id, i) => (
+            <circle key={id} r="4" className={i < 3 ? 'hub-particle' : 'hub-particle blue'}>
+              <animateMotion dur="2.2s" begin={`${i * 0.35}s`} repeatCount="indefinite">
+                <mpath href={`#${id}`} />
+              </animateMotion>
+            </circle>
+          ))}
+          <circle cx="110" cy="84" r="17" className="hub-core" />
+          <circle cx="110" cy="84" r="17" className="hub-core-ring" />
+          <text x="110" y="89" textAnchor="middle" className="hub-core-text">AI</text>
+        </svg>
+        <div className="hub-col hub-col--out">
+          {outputs.map((label) => <div className="hub-node out" key={label}><b>✓</b> {label}</div>)}
+          <div className="hub-node out"><b>✓</b> Follow-up sent</div>
+        </div>
+        <span className="hub-timer" aria-hidden="true">⏱ {timer.toFixed(1)}s</span>
+      </div>
+      <div className="hub-booked"><span>Booked in 4s</span><span className="t">✓</span></div>
+      <p className="hub-caption">Illustrative demo — example flow, not a live connection to your calendar or CRM.</p>
+    </div>
+  );
+}
 
 export function Home() {
   usePageMeta(
@@ -30,23 +92,7 @@ export function Home() {
               <Link className="btn btn-ghost" to="/demo">Try Live AI Demo →</Link>
             </div>
           </div>
-          <div className="hub reveal" aria-label="AI Agent Hub illustration">
-            <div className="hub-head">
-              <div><h3>AI Agent Hub</h3><p>Autonomous Core</p></div>
-              <span className="score">Score 94/100</span>
-            </div>
-            <div className="hub-inputs">
-              <div className="hub-input">Instagram Ad <span>✓</span></div>
-              <div className="hub-input">Website Form <span>✓</span></div>
-              <div className="hub-input">WhatsApp Message <span>✓</span></div>
-            </div>
-            <div className="hub-booked"><span>Booked in 4s</span><span className="t">✓</span></div>
-            <div className="hub-checks">
-              <div><b>✓</b> Meeting Booked</div>
-              <div><b>✓</b> CRM Updated</div>
-              <div><b>✓</b> Follow-up Sent</div>
-            </div>
-          </div>
+          <AgentHub />
         </div>
       </section>
 

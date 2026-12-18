@@ -19,7 +19,7 @@ const SERVICE_MAP = {
 };
 
 export function Contact() {
-  usePageMeta('Book Your Free Growth Audit — ZeloAI', 'Book a free 30-minute strategy audit with ZeloAI.', '/contact');
+  usePageMeta('Request Your Free Growth Audit — ZeloAI', 'Request a free 30-minute strategy audit with ZeloAI by email.', '/contact');
   const [params] = useSearchParams();
   const days = useMemo(() => {
     const out = [];
@@ -37,14 +37,15 @@ export function Contact() {
     bottleneck: SERVICE_MAP[params.get('service')] || BOTTLENECKS[3], note: '', website: '',
   });
   const [errors, setErrors] = useState({});
-  const [done, setDone] = useState(false);
+  const [notice, setNotice] = useState('');
+  const [busy, setBusy] = useState('');
   const [copied, setCopied] = useState(false);
   const set = (k) => (e) => setForm({ ...form, [k]: e.target.value });
 
   const selectedLabel = `${days[day].toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' })} at ${time}`;
   const enquiryText = [
-    `Free Growth Audit booking request`,
-    `Slot: ${selectedLabel} (30 min video call)`,
+    `Free Growth Audit request`,
+    `Preferred slot: ${selectedLabel} (30 min video call) — please confirm by email`,
     `Name: ${form.name}`,
     `Work email: ${form.email}`,
     form.company && `Company / Website: ${form.company}`,
@@ -53,21 +54,36 @@ export function Contact() {
     form.note && `Goal: ${form.note}`,
   ].filter(Boolean).join('\n');
 
-  const submit = (e) => {
-    e.preventDefault();
-    if (form.website) return; // honeypot
+  const validate = () => {
+    if (form.website) return false; // honeypot
     const errs = {};
     if (!form.name.trim()) errs.name = 'Please enter your name.';
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) errs.email = 'Please enter a valid work email.';
     setErrors(errs);
-    if (Object.keys(errs).length) return;
-    setDone(true);
-    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Free Growth Audit — ' + form.name)}&body=${encodeURIComponent(enquiryText)}`;
+    return !Object.keys(errs).length;
+  };
+
+  const submit = (e) => {
+    e.preventDefault();
+    if (busy || !validate()) return;
+    setBusy('email');
+    setNotice('Your email app should open — press Send there to deliver your request. Nothing is sent from this page, and your preferred slot is not a confirmed booking yet.');
+    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Free Growth Audit request — ' + form.name)}&body=${encodeURIComponent(enquiryText)}`;
+    setTimeout(() => setBusy(''), 1200);
   };
 
   const copy = async () => {
-    try { await navigator.clipboard.writeText(enquiryText); setCopied(true); }
-    catch { setCopied(false); }
+    if (busy || !validate()) return;
+    setBusy('copy');
+    try {
+      await navigator.clipboard.writeText(enquiryText);
+      setCopied(true);
+      setNotice(`Enquiry copied. Paste it into an email to ${CONTACT_EMAIL} and send it — nothing has been sent yet.`);
+    } catch {
+      setCopied(false);
+      setNotice(`Copy was blocked by your browser. Please email ${CONTACT_EMAIL} directly with your preferred slot and details.`);
+    }
+    setTimeout(() => setBusy(''), 600);
   };
 
   return (
@@ -75,15 +91,15 @@ export function Contact() {
       <section className="page-hero">
         <div className="site-wrap">
           <p className="site-eyebrow">30-Minute Free Strategy Audit</p>
-          <h1>Book Your Free <span className="accent">Growth Audit</span></h1>
+          <h1>Request Your Free <span className="accent">Growth Audit</span></h1>
           <p className="site-lede">30 minutes. Zero fluff. We’ll audit your current systems and show you exactly where AI agents, a modern platform, and Meta ads can 3× your pipeline.</p>
         </div>
       </section>
       <section style={{ paddingBottom: 80 }}>
         <div className="site-wrap demo-grid">
           <form className="card" onSubmit={submit} noValidate>
-            <h3 style={{ marginBottom: 6 }}>Step 1: Select Date &amp; Time Slot</h3>
-            <p style={{ marginBottom: 18 }}>30 min video call</p>
+            <h3 style={{ marginBottom: 6 }}>Step 1: Pick a Preferred Date &amp; Time</h3>
+            <p style={{ marginBottom: 18 }}>30 min video call. Pick a preferred slot — we’ll confirm by email once you send the request. This isn’t a confirmed booking yet.</p>
             <div className="slot-days" role="radiogroup" aria-label="Select date">
               {days.map((d, i) => (
                 <button type="button" key={d.toISOString()} className={`slot-day${day === i ? ' active' : ''}`}
@@ -98,7 +114,7 @@ export function Contact() {
                   onClick={() => setTime(t)} aria-checked={time === t} role="radio">{t}</button>
               ))}
             </div>
-            <p className="notice" style={{ marginBottom: 28 }}>Selected: <strong>{selectedLabel}</strong></p>
+            <p className="notice" style={{ marginBottom: 28 }}>Preferred slot: <strong>{selectedLabel}</strong> (to be confirmed by email)</p>
 
             <h3 style={{ marginBottom: 18 }}>Step 2: Quick Business Qualification</h3>
             <div className="field">
@@ -133,20 +149,20 @@ export function Contact() {
             </div>
             <input type="text" value={form.website} onChange={set('website')} tabIndex="-1" autoComplete="off"
               aria-hidden="true" style={{ position: 'absolute', left: '-9999px', opacity: 0 }} />
-            <button className="btn btn-primary" type="submit" style={{ width: '100%', justifyContent: 'center' }}>
-              Confirm &amp; Book Free Audit ↗
-            </button>
+            <div className="site-cta-row contact-actions">
+              <button className="btn btn-primary" type="submit" disabled={!!busy} aria-busy={busy === 'email'}>
+                {busy === 'email' ? 'Opening email app…' : 'Open email app to send ↗'}
+              </button>
+              <button className="btn btn-ghost" type="button" onClick={copy} disabled={!!busy} aria-busy={busy === 'copy'}>
+                {busy === 'copy' ? 'Copying…' : copied ? 'Copied ✓' : 'Copy enquiry'}
+              </button>
+            </div>
             <p style={{ color: 'var(--muted-2)', fontSize: '.88rem', textAlign: 'center', marginTop: 14 }}>
-              No sales pressure. Your email app will open with the booking details prefilled — just press send.
+              This page does not send or store your enquiry. Your email app will open with the details
+              prefilled to {CONTACT_EMAIL} — press Send there to deliver it. We reply by email once we receive it.
             </p>
-            {done && (
-              <div className="success-box" role="status">
-                <strong>Almost done.</strong> We opened your email app with your audit request for {selectedLabel}.
-                If it didn’t open, copy the details and email <a href={`mailto:${CONTACT_EMAIL}`} style={{ color: 'var(--orange-hover)', fontWeight: 600 }}>{CONTACT_EMAIL}</a>.
-                <div style={{ marginTop: 12 }}>
-                  <button type="button" className="btn btn-ghost btn-sm" onClick={copy}>{copied ? 'Copied ✓' : 'Copy enquiry'}</button>
-                </div>
-              </div>
+            {notice && (
+              <div className="notice-box" role="status">{notice}</div>
             )}
           </form>
 
@@ -166,8 +182,8 @@ export function Contact() {
             </article>
             <article className="card">
               <p className="cat">Direct Channel</p>
-              <h3 style={{ marginTop: 8 }}>2h Response Time</h3>
-              <p>Prefer async or email conversation? Reach out directly at:</p>
+              <h3 style={{ marginTop: 8 }}>Email Us Directly</h3>
+              <p>Prefer async conversation? When you email us, we reply by email. Reach out directly at:</p>
               <p style={{ marginTop: 10 }}><a href={`mailto:${CONTACT_EMAIL}`} style={{ color: 'var(--orange-hover)', fontWeight: 700, fontSize: '1.1rem' }}>{CONTACT_EMAIL}</a></p>
             </article>
             <div className="stats" style={{ gridTemplateColumns: 'repeat(3,1fr)' }}>

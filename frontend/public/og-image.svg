@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#FAF9F6"/>
+  <rect width="1200" height="14" fill="#FF4D00"/>
+  <text x="80" y="140" font-family="Inter, Arial, sans-serif" font-size="64" font-weight="700" fill="#111827">zeloai<tspan fill="#FF4D00">.</tspan></text>
+  <text x="82" y="205" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="700" letter-spacing="3" fill="#E04300">AI AGENTS • WEB &amp; APPS • META LEAD SYSTEMS</text>
+  <text x="80" y="310" font-family="Inter, Arial, sans-serif" font-size="66" font-weight="700" fill="#111827">We Build <tspan fill="#FF4D00">AI Agents</tspan>, Apps &amp;</text>
+  <text x="80" y="392" font-family="Inter, Arial, sans-serif" font-size="66" font-weight="700" fill="#111827"><tspan fill="#2F5BFF">Ad Engines</tspan> That Scale Your</text>
+  <text x="80" y="474" font-family="Inter, Arial, sans-serif" font-size="66" font-weight="700" fill="#111827">Revenue on Autopilot.</text>
+  <text x="82" y="545" font-family="Inter, Arial, sans-serif" font-size="30" fill="#4B5563">Custom AI agents, web apps, and Meta ad funnels that turn clicks into booked clients.</text>
+</svg>

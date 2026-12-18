@@ -26,22 +26,22 @@ const SCRIPT = {
   },
   speed: {
     agent: 'Fast. A focused lead-response agent typically goes live in days, not months — audit, blueprint, sprint build, then scale. Want me to reserve your free growth audit slot?',
-    options: [['Yes, book my free audit', 'book'], ['Tell me about pricing first', 'pricing']],
+    options: [['Yes, request my free audit', 'book'], ['Tell me about pricing first', 'pricing']],
   },
   small: {
-    agent: 'No problem — that’s exactly when instant follow-up matters most, because every lead counts. A lean agent + landing page setup is the right starting point. Shall I book your free audit?',
-    options: [['Yes, book my free audit', 'book'], ['What would it cost?', 'pricing']],
+    agent: 'No problem — that’s exactly when instant follow-up matters most, because every lead counts. A lean agent + landing page setup is the right starting point. Shall we set up your free audit request?',
+    options: [['Yes, request my free audit', 'book'], ['What would it cost?', 'pricing']],
   },
   qualify: {
-    agent: 'Perfect — you qualify for our instant audit. I’ve reserved a slot for you: 30 minutes, zero fluff, with a senior system architect. Confirm below and we’ll map your exact system.',
-    options: [['Confirm my free audit', 'book'], ['How fast can you deploy?', 'speed']],
+    agent: 'Perfect — you qualify for our instant audit. You can request a free 30-minute audit slot: zero fluff, with a senior system architect. Pick a preferred time on the next page and we’ll confirm by email.',
+    options: [['Request my free audit', 'book'], ['How fast can you deploy?', 'speed']],
   },
   pricing: {
-    agent: 'Pricing depends on scope — a single agent is very different from a full ads + app engine. The free audit gives you an exact blueprint and quote before you commit to anything. Shall we book it?',
-    options: [['Yes, book my free audit', 'book']],
+    agent: 'Pricing depends on scope — a single agent is very different from a full ads + app engine. The free audit gives you an exact blueprint and quote before you commit to anything. Shall we set up the request?',
+    options: [['Yes, request my free audit', 'book']],
   },
   book: {
-    agent: 'Done. Head to the booking page to pick your date and time — it takes under a minute. See you on the call.',
+    agent: 'Head to the audit request page to pick a preferred date and time, then send the prefilled email — we’ll confirm by email. (This demo doesn’t book anything.)',
     options: [],
   },
 };

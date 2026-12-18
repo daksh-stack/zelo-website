@@ -43,3 +43,12 @@ copy, not the old app).
 ## Missing info (not invented)
 Real LinkedIn/X URLs, WhatsApp number, legal entity + legal review,
 OG image, analytics, backend/enquiry storage if wanted later.
+
+## QA pass (Z-01–Z-20)
+See README "QA fix log" for the per-issue mapping. Summary: honest
+mailto/copy contact flow with neutral notice, preferred-slot booking
+language, illustrative-demo caption, animated hero network + timer + score
+count-up with reduced-motion fallback, OG PNG/SVG + summary_large_image,
+Inter via index.html link, privacy/terms matched to frontend-only reality,
+footer/CTA/button/focus CSS fixes. Z-10 (JS-only per-page meta) documented
+as a known limitation; prerender/SSG not added by design.
