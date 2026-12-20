@@ -44,7 +44,7 @@ export function SiteLayout() {
         </div>
         <nav className={`mobile-menu${open ? ' open' : ''}`} aria-label="Mobile">
           {NAV.map(([to, label]) => <NavLink key={to} to={to} onClick={() => setOpen(false)}>{label}</NavLink>)}
-          <NavLink to="/contact" onClick={() => setOpen(false)}>Book Free Audit ↗</NavLink>
+          <NavLink to="/contact" onClick={() => setOpen(false)}>Book Free Audit</NavLink>
         </nav>
       </header>
 
@@ -73,7 +73,7 @@ export function SiteLayout() {
               <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
               <a href="https://linkedin.com" target="_blank" rel="noreferrer">LinkedIn</a>
               <a href="https://x.com" target="_blank" rel="noreferrer">X (Twitter)</a>
-              <a href="https://github.com/daksh-stack" target="_blank" rel="noreferrer">GitHub</a>
+              {/* <a href="https://github.com/daksh-stack" target="_blank" rel="noreferrer">GitHub</a> */}
               <Link to="/privacy">Privacy Policy</Link>
               <Link to="/terms">Terms of Use</Link>
             </div>

@@ -99,7 +99,7 @@ export function About() {
               'Handover rules and guardrails designed with you, not hidden in a prompt.',
               'Every automated action logged and reviewable.',
             ].map((t) => (
-              <li key={t}><Check size={18} /> {t}</li>
+              <li key={t}> {t}</li>
             ))}
           </ul>
         </div>

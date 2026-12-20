@@ -446,4 +446,4 @@ export const STATS = [
   ['98%', 'Client Satisfaction'],
 ];
 
-export const CONTACT_EMAIL = 'partners@zeloai.com';
+export const CONTACT_EMAIL = 'daksh@zelo.co.in';
