@@ -16,6 +16,7 @@ const InsightDetail = lazy(() =>
   import('./pages/Insights').then((m) => ({ default: m.InsightDetail })),
 );
 const Contact = lazy(() => import('./pages/Contact').then((m) => ({ default: m.Contact })));
+const Indore = lazy(() => import('./pages/Indore').then((m) => ({ default: m.Indore })));
 const Demo = lazy(() => import('./pages/Demo').then((m) => ({ default: m.Demo })));
 const Privacy = lazy(() => import('./pages/Legal').then((m) => ({ default: m.Privacy })));
 const Terms = lazy(() => import('./pages/Legal').then((m) => ({ default: m.Terms })));
@@ -63,6 +64,7 @@ export default function App() {
             <Route path="/work/:slug" element={<WorkDetail />} />
             <Route path="/insights" element={<Insights />} />
             <Route path="/insights/:slug" element={<InsightDetail />} />
+            <Route path="/locations/indore" element={<Indore />} />
             <Route path="/demo" element={<Demo />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/privacy" element={<Privacy />} />

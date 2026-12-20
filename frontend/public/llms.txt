@@ -1,0 +1,25 @@
+# ZeloAI
+
+> ZeloAI (Zelo AI Automation) is a service-based AI automation company based in Indore, Madhya Pradesh, India. We build AI agents, websites and apps, and Meta ad lead systems that answer enquiries in seconds and turn clicks into booked clients.
+
+Founder: Daksh Hardiya. Contact: partners@zeloai.com. Website: https://zelo.co.in
+
+## Services
+- [AI Automation](https://zelo.co.in/services/ai-automation): Custom AI agents and workflows that reply to leads, book meetings and run follow-ups 24/7.
+- [WhatsApp Automation](https://zelo.co.in/services/whatsapp-automation): WhatsApp auto-responders, qualification, booking and follow-up flows.
+- [Lead Management Automation](https://zelo.co.in/services/lead-management-automation): Capture, instant response, qualification, routing and follow-up for leads from ads, website and chat.
+- [Websites & Apps](https://zelo.co.in/services/websites-apps): Fast, conversion-focused websites and web/mobile apps with technical SEO foundations.
+- [Instagram & Facebook Ads](https://zelo.co.in/services/meta-ads): Meta lead campaigns with instant response and automatic follow-up so no lead goes cold.
+
+## Key pages
+- [Services](https://zelo.co.in/services)
+- [Work](https://zelo.co.in/work): Case studies and selected projects (AdmitLead, CivicSetu, TechSquarers, Code-Trackr, AstroHive).
+- [Live Demo](https://zelo.co.in/demo): Interactive agent simulation and ROI calculator (illustrative).
+- [Insights](https://zelo.co.in/insights): Practical guides on AI automation, lead follow-up, Meta ads and conversion.
+- [About](https://zelo.co.in/about)
+- [AI Automation in Indore](https://zelo.co.in/locations/indore)
+- [Contact](https://zelo.co.in/contact): Request a free 30-minute growth audit by email.
+
+## Notes
+- Based in Indore, serving clients across India.
+- Demo simulations and ROI figures on the site are illustrative estimates, not guarantees.

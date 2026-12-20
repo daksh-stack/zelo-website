@@ -44,7 +44,7 @@ export function SiteLayout() {
         </div>
         <nav className={`mobile-menu${open ? ' open' : ''}`} aria-label="Mobile">
           {NAV.map(([to, label]) => <NavLink key={to} to={to} onClick={() => setOpen(false)}>{label}</NavLink>)}
-          <NavLink to="/contact" onClick={() => setOpen(false)}>Book Free Audit</NavLink>
+          <NavLink to="/contact" onClick={() => setOpen(false)}>Book Free Audit ↗</NavLink>
         </nav>
       </header>
 
@@ -56,7 +56,7 @@ export function SiteLayout() {
             <div>
               <Link to="/" className="wordmark">zeloai<span className="dot">.</span></Link>
               <p style={{ color: 'var(--muted)', maxWidth: 360, margin: '16px 0 22px' }}>
-                Custom AI automation, websites, and ad systems built around your business.
+                ZeloAI — AI automation company based in Indore, India. Custom AI agents, websites, and Meta ad lead systems built around your business.
               </p>
               <Link to="/contact" className="btn btn-primary btn-sm">Book a Free Audit ↗</Link>
             </div>
@@ -67,20 +67,19 @@ export function SiteLayout() {
               <Link to="/demo">Live Demo</Link>
               <Link to="/about">About</Link>
               <Link to="/insights">Insights</Link>
+              <Link to="/locations/indore">Indore</Link>
             </div>
             <div>
               <h4>Get in Touch</h4>
               <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
-              <a href="https://linkedin.com" target="_blank" rel="noreferrer">LinkedIn</a>
-              <a href="https://x.com" target="_blank" rel="noreferrer">X (Twitter)</a>
-              {/* <a href="https://github.com/daksh-stack" target="_blank" rel="noreferrer">GitHub</a> */}
+              <a href="https://github.com/daksh-stack" target="_blank" rel="noreferrer">GitHub</a>
               <Link to="/privacy">Privacy Policy</Link>
               <Link to="/terms">Terms of Use</Link>
             </div>
           </div>
           <div className="footer-bottom">
             <span>© 2026 ZeloAI. All rights reserved.</span>
-            <span>Made with care by ZeloAI</span>
+            <span>Indore, Madhya Pradesh, India</span>
           </div>
         </div>
       </footer>

@@ -235,3 +235,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 }
 @media (prefers-reduced-motion:reduce){
 }
+
+.breadcrumbs { margin-bottom: 22px; font-size: .85rem; color: var(--muted); }
+.breadcrumbs ol { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 0; }
+.breadcrumbs a { color: var(--muted); text-decoration: none; }
+.breadcrumbs a:hover { color: var(--orange, #FF4D00); }
+.breadcrumbs [aria-current] { color: var(--ink, #111827); font-weight: 600; }

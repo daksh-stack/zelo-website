@@ -1,7 +1,9 @@
 import { useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { usePageMeta } from '../components/usePageMeta';
-import { SERVICES } from '../data/siteData';
+import { ALL_SERVICES, SUB_SERVICES } from '../data/siteData';
+import { Breadcrumbs } from '../components/Breadcrumbs';
+import { routeByPath } from '../data/seo';
 
 const PILLARS = [
   {
@@ -94,6 +96,19 @@ export function Services() {
           ))}
         </div>
       </section>
+      <section className="site-section">
+        <div className="site-wrap">
+          <div className="site-head"><p className="site-eyebrow">Specialist Capabilities</p><h2>Go Deeper</h2></div>
+          <div className="grid-2">
+            {SUB_SERVICES.map((s) => (
+              <article className="card hoverable" key={s.slug}>
+                <p className="card-num">{s.num}</p><h3>{s.name}</h3><p>{s.short}</p>
+                <Link className="card-link" to={`/services/${s.slug}`}>See how it works →</Link>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
       <section className="site-section site-section--alt">
         <div className="site-wrap">
           <div className="site-head">
@@ -123,19 +138,22 @@ export function Services() {
 
 export function ServiceDetail() {
   const { slug } = useParams();
-  const service = SERVICES.find((s) => s.slug === slug);
+  const service = ALL_SERVICES.find((s) => s.slug === slug);
   const [openFaq, setOpenFaq] = useState(0);
+  const route = routeByPath(`/services/${slug}`);
   usePageMeta(
-    service ? `${service.name} — ZeloAI` : 'Service — ZeloAI',
-    service ? service.short : 'ZeloAI services.',
+    route ? route.title : 'Service — ZeloAI',
+    route ? route.description : 'ZeloAI services.',
     `/services/${slug}`,
+    route ? route.schema : undefined,
   );
   if (!service) return <Navigate to="/404" replace />;
-  const related = SERVICES.filter((s) => s.slug !== slug);
+  const related = ALL_SERVICES.filter((s) => s.slug !== slug).slice(0, 4);
   return (
     <>
       <section className="page-hero">
         <div className="site-wrap">
+          <Breadcrumbs items={[['Home', '/'], ['Services', '/services'], [service.name, `/services/${service.slug}`]]} />
           <p className="site-eyebrow">{service.num} — Service</p>
           <h1>{service.name}</h1>
           <p className="site-lede">{service.short}</p>
