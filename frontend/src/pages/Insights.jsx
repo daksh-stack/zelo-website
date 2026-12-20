@@ -123,7 +123,7 @@ export function InsightDetail() {
     .slice(0, 2);
 
   const share = async () => {
-    const url = `https://zelo.co.in/insights/${articleItem.slug}`;
+    const url = `https://www.zelo.co.in/insights/${articleItem.slug}`;
     if (navigator.share) {
       try {
         await navigator.share({ title: articleItem.title, text: articleItem.excerpt, url });

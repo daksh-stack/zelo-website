@@ -7,7 +7,7 @@ import { ALL_SERVICES, ARTICLES, WORK } from './siteData.js';
 export const SITE = {
   name: 'ZeloAI',
   legalName: 'Zelo AI Automation',
-  url: 'https://zelo.co.in',
+  url: 'https://www.zelo.co.in',
   email: 'partners@zeloai.com',
   city: 'Indore',
   region: 'Madhya Pradesh',

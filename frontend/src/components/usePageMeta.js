@@ -15,7 +15,7 @@ export function usePageMeta(title, description, path, schema) {
     set('meta[name="description"]', 'content', description).setAttribute('name', 'description');
     set('meta[property="og:title"]', 'content', title).setAttribute('property', 'og:title');
     set('meta[property="og:description"]', 'content', description).setAttribute('property', 'og:description');
-    set('meta[property="og:url"]', 'content', `https://zelo.co.in${path}`).setAttribute('property', 'og:url');
+    set('meta[property="og:url"]', 'content', `https://www.zelo.co.in${path}`).setAttribute('property', 'og:url');
     set('meta[name="twitter:title"]', 'content', title).setAttribute('name', 'twitter:title');
     set('meta[name="twitter:description"]', 'content', description).setAttribute('name', 'twitter:description');
     if (schema) {
@@ -23,7 +23,7 @@ export function usePageMeta(title, description, path, schema) {
       if (!ld) { ld = document.createElement('script'); ld.id = 'page-schema'; ld.type = 'application/ld+json'; document.head.appendChild(ld); }
       ld.textContent = JSON.stringify({ '@context': 'https://schema.org', '@graph': schema });
     }
-    const canonical = set('link[rel="canonical"]', 'href', `https://zelo.co.in${path}`);
+    const canonical = set('link[rel="canonical"]', 'href', `https://www.zelo.co.in${path}`);
     canonical.setAttribute('rel', 'canonical');
   }, [title, description, path, schema]);
 }
