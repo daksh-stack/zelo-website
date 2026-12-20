@@ -19,47 +19,73 @@ function AgentHub() {
     }, 50);
     return () => clearInterval(id);
   }, [reduced]);
-  const inputs = ['Instagram Ad', 'Website Form', 'WhatsApp Message'];
-  const outputs = ['Meeting booked', 'CRM updated'];
+  const inputs = ['Instagram Ad', 'Website Form', 'WhatsApp'];
+  const outputs = ['Meeting booked', 'CRM updated', 'Follow-up sent'];
+  const inPaths = [
+    'M204,43 C242,43 242,120 264,120',
+    'M204,120 L264,120',
+    'M204,197 C242,197 242,120 264,120',
+  ];
+  const outPaths = [
+    'M336,120 C358,120 358,43 396,43',
+    'M336,120 L396,120',
+    'M336,120 C358,120 358,197 396,197',
+  ];
   return (
     <div className="hub reveal" aria-label="Illustrative demo of the AI Agent Hub">
       <div className="hub-head">
-        <div><h3>AI Agent Hub</h3><p>Autonomous Core</p></div>
-        <span className="score" aria-label={`Lead score ${score} out of 100`}>Score {score}/100</span>
+        <div className="hub-title">
+          <h3>AI Agent Hub</h3>
+          <p><span className="hub-live-dot" aria-hidden="true" />Autonomous Core</p>
+        </div>
+        <div className="hub-head-meta">
+          <span className="score" aria-label={`Lead score ${score} out of 100`}>Score&nbsp;<b>{score}</b>/100</span>
+          <span className="hub-timer" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><circle cx="12" cy="13" r="8" /><path d="M12 9v4l2.5 2.5M9 2h6" /></svg>
+            {timer.toFixed(1)}s
+          </span>
+        </div>
       </div>
       <div className="hub-network" aria-hidden="true">
-        <div className="hub-col">
-          {inputs.map((label) => <div className="hub-node" key={label}>{label} <span>✓</span></div>)}
-        </div>
-        <svg className="hub-svg" viewBox="0 0 220 168" preserveAspectRatio="none" role="presentation">
+        <svg className="hub-svg" viewBox="0 0 600 240" preserveAspectRatio="none" role="presentation">
           <defs>
-            <path id="hub-in-0" d="M0,28 C70,28 80,84 110,84" />
-            <path id="hub-in-1" d="M0,84 L110,84" />
-            <path id="hub-in-2" d="M0,140 C70,140 80,84 110,84" />
-            <path id="hub-out-0" d="M110,84 C150,84 150,42 220,42" />
-            <path id="hub-out-1" d="M110,84 C150,84 150,126 220,126" />
+            {inPaths.map((d, i) => <path key={d} id={`hub-in-${i}`} d={d} />)}
+            {outPaths.map((d, i) => <path key={d} id={`hub-out-${i}`} d={d} />)}
           </defs>
-          {['hub-in-0','hub-in-1','hub-in-2','hub-out-0','hub-out-1'].map((id) => (
-            <use key={id} href={`#${id}`} className="hub-path" />
-          ))}
-          {!reduced && ['hub-in-0','hub-in-1','hub-in-2','hub-out-0','hub-out-1'].map((id, i) => (
+          {inPaths.map((d, i) => <use key={d} href={`#hub-in-${i}`} className="hub-path hub-path--in" />)}
+          {outPaths.map((d, i) => <use key={d} href={`#hub-out-${i}`} className="hub-path hub-path--out" />)}
+          {[43, 120, 197].map((y) => <circle key={`a${y}`} cx="204" cy={y} r="3.5" className="hub-port hub-port--in" />)}
+          {[43, 120, 197].map((y) => <circle key={`b${y}`} cx="396" cy={y} r="3.5" className="hub-port hub-port--out" />)}
+          {!reduced && [...inPaths.map((_, i) => `hub-in-${i}`), ...outPaths.map((_, i) => `hub-out-${i}`)].map((id, i) => (
             <circle key={id} r="4" className={i < 3 ? 'hub-particle' : 'hub-particle blue'}>
-              <animateMotion dur="2.2s" begin={`${i * 0.35}s`} repeatCount="indefinite">
+              <animateMotion dur="2.4s" begin={`${(i % 3) * 0.45 + (i > 2 ? 0.9 : 0)}s`} repeatCount="indefinite">
                 <mpath href={`#${id}`} />
               </animateMotion>
             </circle>
           ))}
-          <circle cx="110" cy="84" r="17" className="hub-core" />
-          <circle cx="110" cy="84" r="17" className="hub-core-ring" />
-          <text x="110" y="89" textAnchor="middle" className="hub-core-text">AI</text>
         </svg>
-        <div className="hub-col hub-col--out">
-          {outputs.map((label) => <div className="hub-node out" key={label}><b>✓</b> {label}</div>)}
-          <div className="hub-node out"><b>✓</b> Follow-up sent</div>
-        </div>
-        <span className="hub-timer" aria-hidden="true">⏱ {timer.toFixed(1)}s</span>
+        {inputs.map((label, i) => (
+          <div className={`hub-node hub-node--in hub-row-${i}`} key={label}>
+            <span className="hub-node-label">{label}</span>
+            <span className="hub-check">✓</span>
+          </div>
+        ))}
+        <div className="hub-core-node"><span>AI</span></div>
+        {outputs.map((label, i) => (
+          <div className={`hub-node hub-node--out hub-row-${i}`} key={label}>
+            <span className="hub-check">✓</span>
+            <span className="hub-node-label">{label}</span>
+          </div>
+        ))}
       </div>
-      <div className="hub-booked"><span>Booked in 4s</span><span className="t">✓</span></div>
+      <div className="hub-booked">
+        <span className="hub-booked-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><rect x="3" y="5" width="18" height="16" rx="3" /><path d="M3 10h18M8 3v4M16 3v4" /></svg>
+        </span>
+        <span className="hub-booked-text"><b>Booked in 4s</b><small>Meeting, CRM &amp; follow-up — handled</small></span>
+        <span className="hub-booked-check" aria-hidden="true">✓</span>
+        <span className="hub-booked-progress" aria-hidden="true" />
+      </div>
       <p className="hub-caption">Illustrative demo — example flow, not a live connection to your calendar or CRM.</p>
     </div>
   );
