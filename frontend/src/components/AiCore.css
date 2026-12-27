@@ -1,0 +1,920 @@
+/* ==========================================
+   ZELO AI — 3D ENERGY CORE PORTAL
+   (Base layout + Cinematic Energy Finish)
+========================================== */
+
+.ai-core-scene {
+  position: relative;
+  width: 100%;
+  max-width: 820px;
+  aspect-ratio: 1.16 / 1;
+  margin: 0 auto;
+  isolation: isolate;
+  overflow: visible;
+  user-select: none;
+
+  --core-orange: #ff6b14;
+  --core-blue: #229dff;
+  --core-cyan: #67d6ff;
+  --core-green: #38e398;
+}
+
+/* Deep soft dual-tone ambient bloom behind the WebGL vortex */
+.ai-core-scene::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: -4% -6%;
+  border-radius: 50%;
+  background:
+    radial-gradient(
+      circle at 46% 42%,
+      rgba(255, 86, 12, 0.16) 0%,
+      rgba(255, 70, 8, 0.06) 28%,
+      transparent 56%
+    ),
+    radial-gradient(
+      circle at 55% 58%,
+      rgba(16, 118, 255, 0.18) 0%,
+      rgba(10, 74, 210, 0.07) 34%,
+      transparent 64%
+    );
+  filter: blur(28px);
+  pointer-events: none;
+  animation: ai-ambient-breathe 8s ease-in-out infinite;
+}
+
+@keyframes ai-ambient-breathe {
+  0%, 100% {
+    opacity: 0.72;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.045);
+  }
+}
+
+/* Portal viewport wrapper:
+   Seamless & borderless in BOTH dark and light mode — light mode switches the
+   WebGL shaders/materials directly to NormalBlending with crisp daylight pigments. */
+.ai-core-portal-frame {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  overflow: visible;
+  pointer-events: auto;
+}
+
+/* ==========================================
+   LIGHT MODE — NATIVE DAYLIGHT PALETTE
+   (No dark box; crisp ink + frosted white glass)
+========================================== */
+
+:root[data-theme="light"] .ai-core-scene::before {
+  inset: 2% -2%;
+  opacity: 0.65;
+  filter: blur(36px);
+  background:
+    radial-gradient(
+      circle at 46% 42%,
+      rgba(255, 102, 24, 0.14) 0%,
+      rgba(255, 102, 24, 0.05) 30%,
+      transparent 58%
+    ),
+    radial-gradient(
+      circle at 55% 58%,
+      rgba(16, 98, 255, 0.14) 0%,
+      rgba(16, 98, 255, 0.05) 36%,
+      transparent 64%
+    );
+}
+
+:root[data-theme="light"] .ai-core-circuits {
+  filter: saturate(1.25) brightness(0.62);
+  opacity: 0.56;
+}
+
+:root[data-theme="light"] .ai-core-webgl-canvas {
+  filter: none;
+}
+
+:root[data-theme="light"] .ai-orbit-card {
+  color: #111827;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.9) 0%,
+    rgba(249, 247, 243, 0.84) 100%
+  );
+  border-color: rgba(17, 24, 39, 0.11);
+  box-shadow:
+    0 20px 44px -16px rgba(17, 24, 39, 0.14),
+    0 6px 16px -8px rgba(17, 24, 39, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+:root[data-theme="light"] .ai-orbit-card::after {
+  background: linear-gradient(
+    105deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.15) 35%,
+    rgba(255, 255, 255, 0.55) 50%,
+    rgba(255, 255, 255, 0.15) 65%,
+    transparent 100%
+  );
+}
+
+:root[data-theme="light"] .ai-orbit-card-slot:hover .ai-orbit-card {
+  filter: none;
+  border-color: rgba(17, 24, 39, 0.2);
+}
+
+:root[data-theme="light"] .ai-orbit-card-slot--lead:hover .ai-orbit-card {
+  border-color: rgba(235, 92, 16, 0.36);
+  box-shadow:
+    0 24px 48px -16px rgba(235, 92, 16, 0.18),
+    0 6px 18px -8px rgba(17, 24, 39, 0.1);
+}
+
+:root[data-theme="light"] .ai-orbit-card-slot--meeting:hover .ai-orbit-card,
+:root[data-theme="light"] .ai-orbit-card-slot--crm:hover .ai-orbit-card {
+  border-color: rgba(16, 98, 255, 0.34);
+  box-shadow:
+    0 24px 48px -16px rgba(16, 98, 255, 0.18),
+    0 6px 18px -8px rgba(17, 24, 39, 0.1);
+}
+
+:root[data-theme="light"] .ai-card-copy strong {
+  color: #111827;
+}
+
+:root[data-theme="light"] .ai-card-copy small {
+  color: #5b6475;
+}
+
+:root[data-theme="light"] .ai-profile-inline {
+  color: #374151 !important;
+}
+
+:root[data-theme="light"] .ai-card-profile,
+:root[data-theme="light"] .ai-crm-rows {
+  border-top-color: rgba(17, 24, 39, 0.08);
+}
+
+:root[data-theme="light"] .ai-orange {
+  color: #d94c00;
+  background: rgba(255, 102, 24, 0.1);
+  border-color: rgba(235, 92, 16, 0.28);
+  box-shadow: none;
+}
+
+:root[data-theme="light"] .ai-blue {
+  color: #0e58d6;
+  background: rgba(20, 104, 255, 0.09);
+  border-color: rgba(20, 104, 255, 0.26);
+  box-shadow: none;
+}
+
+:root[data-theme="light"] .ai-orange-tag {
+  color: #c24100;
+  background: rgba(255, 102, 24, 0.1);
+  border-color: rgba(235, 92, 16, 0.26);
+}
+
+:root[data-theme="light"] .ai-blue-tag {
+  color: #0d52cc;
+  background: rgba(20, 104, 255, 0.09);
+  border-color: rgba(20, 104, 255, 0.26);
+}
+
+:root[data-theme="light"] .ai-card-status-row {
+  color: #374151;
+}
+
+:root[data-theme="light"] .ai-green-check {
+  background: rgba(16, 152, 90, 0.12);
+  color: #0b804a;
+}
+
+:root[data-theme="light"] .ai-check-right {
+  color: #1668e8;
+}
+
+:root[data-theme="light"] .ai-core-label strong,
+:root[data-theme="light"] .ai-uptime-label strong {
+  color: #0e46b8;
+  text-shadow: none;
+}
+
+:root[data-theme="light"] .ai-agent-label strong {
+  color: #0f7646;
+  text-shadow: none;
+}
+
+:root[data-theme="light"] .ai-uptime-label {
+  background: rgba(255, 255, 255, 0.78);
+  border-color: rgba(16, 98, 255, 0.2);
+  box-shadow: 0 10px 24px -12px rgba(17, 24, 39, 0.14);
+}
+
+:root[data-theme="light"] .ai-uptime-label small {
+  color: #3b4f78;
+}
+
+:root[data-theme="light"] .ai-hud-sub {
+  color: #1660e0;
+}
+
+:root[data-theme="light"] .ai-hud-sub--green {
+  color: #0e874f;
+}
+
+:root[data-theme="light"] .ai-hud-bar {
+  background: rgba(20, 104, 255, 0.16);
+}
+
+:root[data-theme="light"] .ai-hud-bar i {
+  background: linear-gradient(90deg, #165ee8, #3b96ff);
+  box-shadow: none;
+}
+
+:root[data-theme="light"] .ai-status-dot {
+  box-shadow: 0 0 6px currentColor;
+}
+
+:root[data-theme="light"] .ai-dot-blue {
+  color: #1468ff;
+  background: #1468ff;
+}
+
+:root[data-theme="light"] .ai-dot-green {
+  color: #0e9958;
+  background: #0e9958;
+}
+
+/* Circuit / PCB telemetry traces behind the vortex */
+.ai-core-circuits {
+  position: absolute;
+  z-index: 1;
+  inset: -2% -10%;
+  width: 120%;
+  height: 104%;
+  pointer-events: none;
+  opacity: 0.92;
+  mask-image: radial-gradient(ellipse 68% 68% at 50% 50%, #000 50%, transparent 98%);
+  -webkit-mask-image: radial-gradient(ellipse 68% 68% at 50% 50%, #000 50%, transparent 98%);
+}
+
+/* Animated data flow along the main PCB trace paths only (keeps crosshair <g> steady) */
+.ai-core-circuits > path {
+  stroke-dasharray: 85 120;
+  stroke-dashoffset: 0;
+  animation: ai-circuit-flow 9s linear infinite;
+}
+
+.ai-core-circuits > path:nth-of-type(2n) {
+  animation-duration: 12s;
+  animation-direction: reverse;
+}
+
+.ai-core-circuits > path:nth-of-type(3n) {
+  animation-duration: 15s;
+}
+
+@keyframes ai-circuit-flow {
+  to {
+    stroke-dashoffset: -410px;
+  }
+}
+
+/* Three.js canvas layer */
+.ai-core-webgl {
+  position: absolute;
+  z-index: 2;
+  inset: -6% -4%;
+  width: 108%;
+  height: 112%;
+  pointer-events: auto;
+}
+
+.ai-core-webgl-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  outline: none;
+  filter:
+    drop-shadow(0 0 8px rgba(255, 89, 25, 0.12))
+    drop-shadow(0 0 18px rgba(38, 137, 255, 0.13))
+    drop-shadow(0 0 32px rgba(35, 110, 255, 0.07));
+}
+
+/* ==========================================
+   FLOATING GLASS INTERFACE CARDS
+   Outer slot holds static position + 3D tilt;
+   inner card runs Framer Motion float cleanly.
+========================================== */
+
+.ai-orbit-card-slot {
+  position: absolute;
+  z-index: 5;
+  pointer-events: auto;
+  perspective: 950px;
+}
+
+.ai-orbit-card-slot--lead {
+  width: 242px;
+  top: 10%;
+  left: -2%;
+  transform: perspective(900px) rotateY(10deg) rotateX(4deg) rotateZ(-2.2deg);
+}
+
+.ai-orbit-card-slot--meeting {
+  width: 274px;
+  top: 23%;
+  right: -4%;
+  transform: perspective(900px) rotateY(-10deg) rotateX(3deg) rotateZ(1.8deg);
+}
+
+.ai-orbit-card-slot--crm {
+  width: 226px;
+  bottom: 13%;
+  left: -1%;
+  transform: perspective(900px) rotateY(9deg) rotateX(-3.5deg) rotateZ(1.6deg);
+}
+
+.ai-orbit-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 13px 15px;
+  color: #f4f7fc;
+  background: linear-gradient(
+    145deg,
+    rgba(24, 31, 46, 0.72) 0%,
+    rgba(10, 14, 24, 0.66) 100%
+  );
+  border: 1px solid rgba(164, 192, 232, 0.25);
+  border-radius: 13px;
+  overflow: hidden;
+  isolation: isolate;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow:
+    0 18px 42px rgba(0, 0, 0, 0.48),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -1px 0 rgba(34, 157, 255, 0.08);
+  transition:
+    border-color 0.35s ease,
+    filter 0.35s ease,
+    box-shadow 0.35s ease;
+  will-change: transform;
+}
+
+/* Subtle moving sheen reflection across glass surface */
+.ai-orbit-card::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  top: -40%;
+  left: -100%;
+  width: 55%;
+  height: 180%;
+  pointer-events: none;
+  background: linear-gradient(
+    105deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.025) 35%,
+    rgba(255, 255, 255, 0.09) 50%,
+    rgba(255, 255, 255, 0.025) 65%,
+    transparent 100%
+  );
+  transform: rotate(15deg);
+  animation: ai-glass-reflection 9s ease-in-out infinite;
+}
+
+.ai-orbit-card--meeting::after {
+  animation-delay: 2s;
+}
+
+.ai-orbit-card--crm::after {
+  animation-delay: 4s;
+}
+
+@keyframes ai-glass-reflection {
+  0%, 15% {
+    left: -100%;
+  }
+  65%, 100% {
+    left: 160%;
+  }
+}
+
+.ai-orbit-card--lead {
+  box-shadow:
+    0 18px 42px rgba(0, 0, 0, 0.5),
+    0 0 28px -12px rgba(255, 107, 20, 0.35),
+    inset 0 1px 0 rgba(255, 210, 175, 0.18);
+}
+
+.ai-orbit-card--meeting {
+  box-shadow:
+    0 18px 42px rgba(0, 0, 0, 0.5),
+    0 0 30px -12px rgba(34, 157, 255, 0.42),
+    inset 0 1px 0 rgba(185, 226, 255, 0.2);
+}
+
+.ai-orbit-card--crm {
+  box-shadow:
+    0 18px 42px rgba(0, 0, 0, 0.5),
+    0 0 26px -14px rgba(34, 157, 255, 0.35),
+    inset 0 1px 0 rgba(185, 226, 255, 0.18);
+}
+
+.ai-orbit-card-slot:hover .ai-orbit-card {
+  border-color: rgba(125, 199, 255, 0.56);
+  filter: brightness(1.1);
+}
+
+.ai-orbit-card-slot--lead:hover .ai-orbit-card {
+  border-color: rgba(255, 165, 105, 0.52);
+  box-shadow:
+    0 20px 48px rgba(0, 0, 0, 0.55),
+    0 0 35px rgba(255, 105, 31, 0.22),
+    inset 0 1px 0 rgba(255, 210, 175, 0.22);
+}
+
+.ai-orbit-card-slot--meeting:hover .ai-orbit-card,
+.ai-orbit-card-slot--crm:hover .ai-orbit-card {
+  box-shadow:
+    0 20px 48px rgba(0, 0, 0, 0.55),
+    0 0 35px rgba(35, 145, 255, 0.22),
+    inset 0 1px 0 rgba(185, 226, 255, 0.22);
+}
+
+/* Card headers */
+.ai-card-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+/* Icon containers */
+.ai-card-icon {
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9px;
+}
+
+.ai-card-icon svg {
+  width: 19px;
+  height: 19px;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ai-orange {
+  color: #ff9e56;
+  background: rgba(255, 107, 20, 0.14);
+  border: 1px solid rgba(255, 128, 48, 0.4);
+  box-shadow: inset 0 0 12px rgba(255, 107, 20, 0.15);
+}
+
+.ai-blue {
+  color: #63c5ff;
+  background: rgba(34, 157, 255, 0.14);
+  border: 1px solid rgba(72, 178, 255, 0.4);
+  box-shadow: inset 0 0 12px rgba(34, 157, 255, 0.18);
+}
+
+/* Card typography */
+.ai-card-copy {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+
+.ai-card-copy strong {
+  color: #f4f7fc;
+  font-family: var(--font-ui, inherit);
+  font-size: 12.5px;
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.ai-card-copy small {
+  color: #9ba7bb;
+  font-size: 10.5px;
+  line-height: 1.35;
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ai-profile-inline {
+  color: #c8d2e2 !important;
+  font-size: 10.5px !important;
+  margin-top: 0 !important;
+}
+
+/* Status tags */
+.ai-card-tag {
+  flex-shrink: 0;
+  padding: 3.5px 9px;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.ai-orange-tag {
+  color: #ffbd86;
+  background: rgba(255, 112, 24, 0.16);
+  border: 1px solid rgba(255, 128, 48, 0.36);
+}
+
+.ai-blue-tag {
+  color: #82ceff;
+  background: rgba(34, 157, 255, 0.16);
+  border: 1px solid rgba(72, 178, 255, 0.42);
+}
+
+/* Profile rows */
+.ai-card-profile {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 11px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.085);
+}
+
+/* Stylized portrait avatars */
+.ai-avatar {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  min-width: 26px;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 10.5px;
+  font-weight: 700;
+  border: 1.5px solid rgba(255, 255, 255, 0.55);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+.ai-avatar--sarah {
+  background: linear-gradient(145deg, #c97f50 0%, #6d3a35 100%);
+}
+
+.ai-avatar--alex {
+  background: linear-gradient(145deg, #5ea0d4 0%, #263e6c 100%);
+}
+
+/* CRM status rows */
+.ai-crm-rows {
+  margin-top: 10px;
+  padding-top: 9px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ai-card-status-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #bcc8da;
+  font-size: 10.5px;
+  line-height: 1.3;
+}
+
+.ai-green-check {
+  display: inline-grid;
+  place-items: center;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: rgba(56, 227, 152, 0.16);
+  color: #4ce7a1;
+  font-size: 9px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.ai-check-right {
+  margin-left: auto;
+  color: #55bdff;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* ==========================================
+   TECHNICAL HUD STATUS CALLOUTS
+========================================== */
+
+.ai-hud-label {
+  position: absolute;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  pointer-events: none;
+  letter-spacing: 0.08em;
+}
+
+.ai-core-label {
+  top: 7.5%;
+  right: 17%;
+  transform: perspective(900px) rotateY(-8deg) rotateZ(-2deg);
+}
+
+.ai-agent-label {
+  bottom: 4.5%;
+  left: 25%;
+}
+
+.ai-uptime-label {
+  bottom: 15%;
+  right: 6%;
+  padding: 9px 12px;
+  border: 1px solid rgba(90, 190, 255, 0.2);
+  border-radius: 7px;
+  background: rgba(10, 18, 32, 0.36);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.ai-hud-label strong {
+  font-size: 10px;
+  font-weight: 700;
+  color: #82d3ff;
+  line-height: 1.2;
+}
+
+.ai-core-label strong {
+  text-shadow: 0 0 8px rgba(90, 193, 255, 0.45);
+}
+
+.ai-agent-label strong {
+  font-size: 9.5px;
+  color: #83d5b2;
+  text-shadow: 0 0 8px rgba(65, 230, 155, 0.35);
+}
+
+.ai-uptime-label strong {
+  font-size: 9.5px;
+  color: #85cfff;
+}
+
+.ai-uptime-label small {
+  font-size: 9px;
+  color: #a4d9ff;
+  opacity: 0.85;
+}
+
+.ai-hud-sub {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 9px;
+  font-weight: 600;
+  color: #63c7ff;
+}
+
+.ai-hud-sub--green {
+  color: #46e59c;
+}
+
+.ai-hud-bar {
+  display: block;
+  width: 72px;
+  height: 2.5px;
+  margin-top: 3px;
+  border-radius: 99px;
+  background: rgba(99, 199, 255, 0.2);
+  overflow: hidden;
+}
+
+.ai-hud-bar i {
+  display: block;
+  width: 58%;
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #2b9dff, #93e5ff);
+  box-shadow: 0 0 8px #49c2ff;
+  animation: ai-bar-scan 3.4s ease-in-out infinite;
+}
+
+.ai-status-dot {
+  display: inline-block;
+  width: 5.5px;
+  height: 5.5px;
+  border-radius: 50%;
+  box-shadow:
+    0 0 5px currentColor,
+    0 0 11px currentColor;
+  animation: ai-status-pulse 2.2s ease-in-out infinite;
+}
+
+.ai-dot-blue {
+  color: #4cb9ff;
+  background: #4cb9ff;
+}
+
+.ai-dot-green {
+  color: #42e89d;
+  background: #42e89d;
+}
+
+@keyframes ai-status-pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.82);
+  }
+}
+
+@keyframes ai-bar-scan {
+  0%, 100% {
+    width: 48%;
+  }
+  50% {
+    width: 82%;
+  }
+}
+
+/* ==========================================
+   RESPONSIVE BREAKPOINTS
+========================================== */
+
+@media (max-width: 1220px) {
+  .ai-orbit-card-slot--lead {
+    width: 222px;
+    left: 0;
+  }
+
+  .ai-orbit-card-slot--meeting {
+    width: 252px;
+    right: 0;
+  }
+
+  .ai-orbit-card-slot--crm {
+    width: 210px;
+    left: 0;
+  }
+
+  .ai-core-label {
+    right: 15%;
+  }
+}
+
+@media (max-width: 960px) {
+  .ai-core-scene {
+    max-width: 660px;
+    aspect-ratio: 1.08 / 1;
+  }
+
+  .ai-orbit-card-slot--lead {
+    top: 6%;
+    left: 1%;
+    transform: scale(0.9) perspective(900px) rotateY(8deg) rotateZ(-1.5deg);
+    transform-origin: top left;
+  }
+
+  .ai-orbit-card-slot--meeting {
+    top: 22%;
+    right: 1%;
+    transform: scale(0.9) perspective(900px) rotateY(-8deg) rotateZ(1.5deg);
+    transform-origin: top right;
+  }
+
+  .ai-orbit-card-slot--crm {
+    bottom: 8%;
+    left: 1%;
+    transform: scale(0.9) perspective(900px) rotateY(8deg) rotateZ(1.2deg);
+    transform-origin: bottom left;
+  }
+
+  .ai-core-label {
+    top: 5%;
+    right: 12%;
+  }
+
+  .ai-agent-label {
+    bottom: 3%;
+    left: 24%;
+  }
+
+  .ai-uptime-label {
+    bottom: 11%;
+    right: 4%;
+  }
+}
+
+@media (max-width: 640px) {
+  .ai-core-scene {
+    max-width: 500px;
+    aspect-ratio: 1 / 1.04;
+  }
+
+  .ai-core-webgl-canvas {
+    filter: drop-shadow(0 0 9px rgba(35, 145, 255, 0.12));
+  }
+
+  .ai-core-circuits {
+    inset: 0 -4%;
+    width: 108%;
+    height: 100%;
+    opacity: 0.7;
+  }
+
+  .ai-orbit-card::after {
+    animation-duration: 13s;
+  }
+
+  .ai-orbit-card-slot--lead {
+    width: 210px;
+    top: 2%;
+    left: 0;
+    transform: scale(0.76);
+    transform-origin: top left;
+  }
+
+  .ai-orbit-card-slot--meeting {
+    width: 248px;
+    top: 24%;
+    right: 0;
+    transform: scale(0.72);
+    transform-origin: top right;
+  }
+
+  .ai-orbit-card-slot--crm {
+    width: 204px;
+    bottom: 6%;
+    left: 0;
+    transform: scale(0.76);
+    transform-origin: bottom left;
+  }
+
+  .ai-core-label {
+    top: 2%;
+    right: 4%;
+    transform: scale(0.84);
+    transform-origin: top right;
+  }
+
+  .ai-agent-label {
+    bottom: 0.5%;
+    left: 44%;
+    transform: scale(0.82);
+  }
+
+  .ai-uptime-label {
+    display: none;
+  }
+}
+
+@media (max-width: 420px) {
+  .ai-orbit-card-slot--lead {
+    transform: scale(0.68);
+  }
+
+  .ai-orbit-card-slot--meeting {
+    transform: scale(0.66);
+  }
+
+  .ai-orbit-card-slot--crm {
+    transform: scale(0.68);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ai-core-scene::before,
+  .ai-core-circuits > path,
+  .ai-orbit-card::after,
+  .ai-status-dot,
+  .ai-hud-bar i {
+    animation: none !important;
+  }
+
+  .ai-core-webgl-canvas {
+    filter: none;
+  }
+}

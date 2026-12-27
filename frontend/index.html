@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23FF4D00'><circle cx='12' cy='12' r='9'/></svg>" />
@@ -8,7 +8,7 @@
     <meta name="description" content="Custom AI agents, web apps, and Meta ad funnels that turn clicks into booked clients. Leads answered in seconds, follow-ups on autopilot." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300..800;1,14..32,300..700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300..800;1,14..32,300..700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
     <link rel="canonical" href="https://www.zelo.co.in/" />
     <meta name="robots" content="index, follow" />
     <meta name="theme-color" content="#FAF9F6" />
@@ -51,6 +51,17 @@
         }
       ]
     }
+    </script>
+      <script>
+      /* Light is the default; only a saved choice switches to dark (before paint, no flash). */
+      try {
+        var t = localStorage.getItem('zelo-theme');
+        if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t;
+        if (document.documentElement.dataset.theme === 'dark') {
+          var m = document.querySelector('meta[name="theme-color"]');
+          if (m) m.setAttribute('content', '#050607');
+        }
+      } catch (e) {}
     </script>
   </head>
   <body>

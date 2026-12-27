@@ -1,95 +1,13 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { usePageMeta } from '../components/usePageMeta';
-import { ARTICLES, HOME_FAQS, SERVICES, STATS, WORK, readingTime } from '../data/siteData';
+import { usePageMeta } from '../components/usePageMeta.js';
+import { ARTICLES, HOME_FAQS, SERVICES, STATS, WORK, readingTime } from '../data/siteData.js';
+import { AiCore as SmallAiCore, CountUp, EnergyCube, ParticleCanvas } from '../components/cinematic.jsx';
+import { ArrowRight, Play } from 'lucide-react';
 
+import AiCore from "../components/Aicore.jsx";
 
-function AgentHub() {
-  const [reduced] = useState(() => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-  const [score, setScore] = useState(reduced ? 94 : 0);
-  const [timer, setTimer] = useState(reduced ? 4 : 0);
-  useEffect(() => {
-    if (reduced) return undefined;
-    const start = performance.now();
-    const id = setInterval(() => {
-      const cycle = ((performance.now() - start) / 1000) % 6; // 4s run + 2s hold
-      const t = Math.min(cycle, 4);
-      setTimer(t);
-      setScore(Math.round((t / 4) * 94));
-    }, 50);
-    return () => clearInterval(id);
-  }, [reduced]);
-  const inputs = ['Instagram Ad', 'Website Form', 'WhatsApp'];
-  const outputs = ['Meeting booked', 'CRM updated', 'Follow-up sent'];
-  const inPaths = [
-    'M204,43 C242,43 242,120 264,120',
-    'M204,120 L264,120',
-    'M204,197 C242,197 242,120 264,120',
-  ];
-  const outPaths = [
-    'M336,120 C358,120 358,43 396,43',
-    'M336,120 L396,120',
-    'M336,120 C358,120 358,197 396,197',
-  ];
-  return (
-    <div className="hub reveal" aria-label="Illustrative demo of the AI Agent Hub">
-      <div className="hub-head">
-        <div className="hub-title">
-          <h3>AI Agent Hub</h3>
-          <p><span className="hub-live-dot" aria-hidden="true" />Autonomous Core</p>
-        </div>
-        <div className="hub-head-meta">
-          <span className="score" aria-label={`Lead score ${score} out of 100`}>Score&nbsp;<b>{score}</b>/100</span>
-          <span className="hub-timer" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><circle cx="12" cy="13" r="8" /><path d="M12 9v4l2.5 2.5M9 2h6" /></svg>
-            {timer.toFixed(1)}s
-          </span>
-        </div>
-      </div>
-      <div className="hub-network" aria-hidden="true">
-        <svg className="hub-svg" viewBox="0 0 600 240" preserveAspectRatio="none" role="presentation">
-          <defs>
-            {inPaths.map((d, i) => <path key={d} id={`hub-in-${i}`} d={d} />)}
-            {outPaths.map((d, i) => <path key={d} id={`hub-out-${i}`} d={d} />)}
-          </defs>
-          {inPaths.map((d, i) => <use key={d} href={`#hub-in-${i}`} className="hub-path hub-path--in" />)}
-          {outPaths.map((d, i) => <use key={d} href={`#hub-out-${i}`} className="hub-path hub-path--out" />)}
-          {[43, 120, 197].map((y) => <circle key={`a${y}`} cx="204" cy={y} r="3.5" className="hub-port hub-port--in" />)}
-          {[43, 120, 197].map((y) => <circle key={`b${y}`} cx="396" cy={y} r="3.5" className="hub-port hub-port--out" />)}
-          {!reduced && [...inPaths.map((_, i) => `hub-in-${i}`), ...outPaths.map((_, i) => `hub-out-${i}`)].map((id, i) => (
-            <circle key={id} r="4" className={i < 3 ? 'hub-particle' : 'hub-particle blue'}>
-              <animateMotion dur="2.4s" begin={`${(i % 3) * 0.45 + (i > 2 ? 0.9 : 0)}s`} repeatCount="indefinite">
-                <mpath href={`#${id}`} />
-              </animateMotion>
-            </circle>
-          ))}
-        </svg>
-        {inputs.map((label, i) => (
-          <div className={`hub-node hub-node--in hub-row-${i}`} key={label}>
-            <span className="hub-node-label">{label}</span>
-            <span className="hub-check">✓</span>
-          </div>
-        ))}
-        <div className="hub-core-node"><span>AI</span></div>
-        {outputs.map((label, i) => (
-          <div className={`hub-node hub-node--out hub-row-${i}`} key={label}>
-            <span className="hub-check">✓</span>
-            <span className="hub-node-label">{label}</span>
-          </div>
-        ))}
-      </div>
-      <div className="hub-booked">
-        <span className="hub-booked-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><rect x="3" y="5" width="18" height="16" rx="3" /><path d="M3 10h18M8 3v4M16 3v4" /></svg>
-        </span>
-        <span className="hub-booked-text"><b>Booked in 4s</b><small>Meeting, CRM &amp; follow-up — handled</small></span>
-        <span className="hub-booked-check" aria-hidden="true">✓</span>
-        <span className="hub-booked-progress" aria-hidden="true" />
-      </div>
-      <p className="hub-caption">Illustrative demo — example flow, not a live connection to your calendar or CRM.</p>
-    </div>
-  );
-}
+import AgentHub from "../components/AgentHub.jsx";
 
 export function Home() {
   usePageMeta(
@@ -100,27 +18,73 @@ export function Home() {
   const [openFaq, setOpenFaq] = useState(0);
   const projects = WORK.filter((w) => w.label.startsWith('Selected project')).slice(0, 3);
 
+  const onHeroMove = (e) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty('--px', ((e.clientX - r.left) / r.width - 0.5).toFixed(3));
+    e.currentTarget.style.setProperty('--py', ((e.clientY - r.top) / r.height - 0.5).toFixed(3));
+  };
   return (
     <>
-      <section className="hero">
-        <div className="site-wrap hero-grid">
-          <div className="reveal">
-            <p className="site-eyebrow">AI Agents • Web &amp; Apps • Meta Lead Systems</p>
-            <h1>
-              We Build <span className="accent">AI Agents</span>, Apps &amp;{' '}
-              <span className="accent-blue">Ad Engines</span> That Scale Your Revenue on Autopilot.
-            </h1>
-            <p className="hero-sub">
-              Custom AI agents, web apps, and Meta ad funnels that turn clicks into booked clients.
-            </p>
-            <div className="site-cta-row">
-              <Link className="btn btn-primary" to="/contact">Get Your Free Growth Audit ↗</Link>
-              <Link className="btn btn-ghost" to="/demo">Try Live AI Demo →</Link>
+      <section className="hero hero--portal" onMouseMove={onHeroMove}>
+        <ParticleCanvas />
+        <div className="site-wrap hero-wrap">
+          <div className="hero-grid hero-grid--portal">
+            <div className="hero-copy">
+              <div className="hero-badge" data-hero-reveal>
+                <span className="hero-badge-dot" aria-hidden="true" />
+                <span>AI Automation Agency</span>
+              </div>
+              <h1 className="hero-headline">
+                <span className="hero-line"><span>AI Agents</span></span>
+                <span className="hero-line"><span>That Never</span></span>
+                <span className="hero-line"><span className="hero-accent">Sleep.</span></span>
+              </h1>
+              <p className="hero-sub" data-hero-reveal>
+                We build <strong>AI agents, web apps and Meta lead systems</strong> that reply, follow up and book meetings automatically.
+              </p>
+              <div className="site-cta-row hero-cta-row" data-hero-reveal>
+                <Link className="btn hero-btn-primary" to="/contact">
+                  <span>Book Free Audit</span>
+                  <span className="hero-btn-arrow" aria-hidden="true"><ArrowRight size={15} /></span>
+                </Link>
+                <Link className="btn hero-btn-secondary" to="/demo">
+                  <span className="hero-btn-play" aria-hidden="true"><Play size={12} fill="currentColor" /></span>
+                  <span>Watch Demo</span>
+                </Link>
+              </div>
+              <div className="hero-metrics" data-hero-reveal>
+                <div className="hero-metric">
+                  <strong>24/7</strong>
+                  <span>Always On</span>
+                </div>
+                <div className="hero-metric">
+                  <strong>{STATS[1][0]}</strong>
+                  <span>{STATS[1][1]}</span>
+                </div>
+                <div className="hero-metric">
+                  <strong>{STATS[0][0]}</strong>
+                  <span>{STATS[0][1]}</span>
+                </div>
+              </div>
+            </div>
+            <div className="hero-visual hero-visual--portal">
+              <AiCore />
             </div>
           </div>
-          <AgentHub />
         </div>
       </section>
+      <section className="site-section site-section--hub">
+        <div className="site-wrap">
+          <div className="hero-hub"><AgentHub /></div>
+        </div>
+      </section>
+      <div className="marquee" aria-hidden="true">
+        <div className="marquee-track">
+          {[0, 1].map((n) => (
+            <span key={n}>AI Agents <b>✦</b> WhatsApp Automation <b>✦</b> Meta Lead Systems <b>✦</b> Websites &amp; Apps <b>✦</b> Lead Management <b>✦</b> Follow-ups on Autopilot <b>✦</b></span>
+          ))}
+        </div>
+      </div>
 
       <section className="site-section site-section--line">
         <div className="site-wrap">
@@ -130,9 +94,12 @@ export function Home() {
             <p>We build custom systems that bring in customers and book them for you.</p>
           </div>
           <div className="grid-3">
-            {SERVICES.map((s) => (
-              <article className="card hoverable" key={s.slug}>
-                <p className="card-num">{s.num}</p>
+            {SERVICES.map((s, i) => (
+              <article className="card hoverable hud-card" data-tilt key={s.slug}>
+                <span className="hud-corner hud-corner--tl" aria-hidden="true" />
+                <span className="hud-corner hud-corner--br" aria-hidden="true" />
+                <EnergyCube blue={i % 2 === 1} />
+                <p className="card-num">PROTOCOL {s.num}</p>
                 <h3>{s.name}</h3>
                 <p>{s.short}</p>
                 <Link className="card-link" to={`/services/${s.slug}`}>See how it works →</Link>
@@ -150,7 +117,7 @@ export function Home() {
             <p>We build custom automation around how your business already works.</p>
           </div>
           <div className="compare">
-            <article className="card">
+            <article className="card card--before" data-tag="BEFORE">
               <h3>Doing It Manually</h3>
               <ul className="x-list">
                 <li>Replies take hours or days</li>
@@ -160,7 +127,7 @@ export function Home() {
               </ul>
               <p className="big">Hours<small>to reply to a lead</small></p>
             </article>
-            <article className="card">
+            <article className="card card--after" data-tag="AFTER">
               <h3>Built Around Your Business<span className="badge badge-orange">Made for You</span></h3>
               <ul className="check-list">
                 <li>Custom workflows designed for your process</li>
@@ -173,7 +140,31 @@ export function Home() {
           </div>
           <div className="stats" style={{ marginTop: 26 }}>
             {STATS.map(([v, l]) => (
-              <div className="stat" key={l}><b>{v}</b><span>{l}</span></div>
+              <div className="stat" key={l}><CountUp value={v} /><span>{l}</span></div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="site-section site-section--line">
+        <div className="site-wrap">
+          <div className="site-head">
+            <p className="site-eyebrow">Process</p>
+            <h2>Audit. Build. Automate. Scale.</h2>
+            <p>A clear sequence, no black box — you see what is being built and why at every step.</p>
+          </div>
+          <div className="timeline">
+            {[
+              ['01', 'Audit', 'We trace your current lead journey and find where enquiries stall or disappear.'],
+              ['02', 'Build', 'Custom agents, pages and workflows designed around how your business already works.'],
+              ['03', 'Automate', 'Replies, booking, CRM updates and follow-ups run on their own, with human handover rules.'],
+              ['04', 'Scale', 'Review the logs, tighten the system, and extend it to the next process on your list.'],
+            ].map(([n, t, d]) => (
+              <div className="timeline-step" key={n}>
+                <div className="timeline-node">{n}</div>
+                <h3>{t}</h3>
+                <p>{d}</p>
+              </div>
             ))}
           </div>
         </div>
@@ -238,6 +229,7 @@ export function Home() {
       <section className="site-section" style={{ paddingTop: 0 }}>
         <div className="site-wrap">
           <div className="cta-band">
+            <div className="cta-core"><SmallAiCore small /></div>
             <p className="site-eyebrow">Free 30-Minute Call</p>
             <h2>Ready to Put Your Busywork on Autopilot?</h2>
             <p>Book a free 30-minute call. We’ll look at how your business runs today and show you what we can build to automate it.</p>

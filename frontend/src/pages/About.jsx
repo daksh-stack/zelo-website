@@ -99,7 +99,7 @@ export function About() {
               'Handover rules and guardrails designed with you, not hidden in a prompt.',
               'Every automated action logged and reviewable.',
             ].map((t) => (
-              <li key={t}> {t}</li>
+              <li key={t}><Check size={18} /> {t}</li>
             ))}
           </ul>
         </div>
@@ -123,7 +123,7 @@ export function About() {
               That builder background is the point: when you work with Zelo, the person scoping
               your system is the person who understands how it will actually be engineered,
               integrated and maintained. You can see the work on{' '}
-              <a href="https://github.com/daksh-stack" target="_blank" rel="noreferrer" style={{ color: 'var(--accent)', fontWeight: 650 }}>
+              <a href="https://github.com/daksh-stack" target="_blank" rel="noreferrer" style={{ color: 'var(--orange-text)', fontWeight: 650 }}>
                 GitHub
               </a>.
             </p>

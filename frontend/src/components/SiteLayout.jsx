@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
-import { Menu, X } from 'lucide-react';
+import { Menu, Moon, Sun, X } from 'lucide-react';
+import { AiCore, Preloader } from './cinematic';
+import { useCinematicMotion } from './motion';
 import { CONTACT_EMAIL } from '../data/siteData';
 
 const NAV = [
@@ -12,9 +14,19 @@ const NAV = [
 ];
 
 export function SiteLayout() {
+  const [theme, setTheme] = useState(() =>
+    typeof document !== 'undefined' && document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
+  const toggleTheme = () => {
+    const next = theme === 'dark' ? 'light' : 'dark';
+    setTheme(next);
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem('zelo-theme', next); } catch { /* private mode */ }
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', next === 'dark' ? '#050607' : '#FAF9F6');
+  };
   const [open, setOpen] = useState(false);
   const [progress, setProgress] = useState(0);
   const { pathname } = useLocation();
+  useCinematicMotion(pathname);
 
   useEffect(() => {
     const onScroll = () => {
@@ -28,6 +40,8 @@ export function SiteLayout() {
 
   return (
     <>
+      <Preloader />
+      <div key={pathname} className="page-sweep" aria-hidden="true" />
       <div className="progress-bar" style={{ width: `${progress}%` }} aria-hidden="true" />
       <header className="site-nav">
         <div className="nav-inner">
@@ -38,9 +52,16 @@ export function SiteLayout() {
             ))}
             <Link to="/contact" className="nav-cta">Book Free Audit ↗</Link>
           </nav>
-          <button className="menu-btn" onClick={() => setOpen(!open)} aria-expanded={open} aria-label="Toggle menu">
-            {open ? <X size={20} /> : <Menu size={20} />}
-          </button>
+          <div className="nav-actions">
+            <button className="theme-toggle" onClick={toggleTheme}
+              aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+              aria-pressed={theme === 'dark'} title={theme === 'dark' ? 'Light theme' : 'Dark theme'}>
+              {theme === 'dark' ? <Sun size={19} /> : <Moon size={19} />}
+            </button>
+            <button className="menu-btn" onClick={() => setOpen(!open)} aria-expanded={open} aria-label="Toggle menu">
+              {open ? <X size={20} /> : <Menu size={20} />}
+            </button>
+          </div>
         </div>
         <nav className={`mobile-menu${open ? ' open' : ''}`} aria-label="Mobile">
           {NAV.map(([to, label]) => <NavLink key={to} to={to} onClick={() => setOpen(false)}>{label}</NavLink>)}
@@ -77,8 +98,10 @@ export function SiteLayout() {
               <Link to="/terms">Terms of Use</Link>
             </div>
           </div>
+          <div className="footer-wordmark" aria-hidden="true">zeloai<span className="dot">.</span></div>
           <div className="footer-bottom">
             <span>© 2026 ZeloAI. All rights reserved.</span>
+            <span className="systems-online"><i aria-hidden="true" />Systems online</span>
             <span>Indore, Madhya Pradesh, India</span>
           </div>
         </div>
@@ -94,6 +117,7 @@ export function Reveal({ children, delay = 0 }) {
 export function CtaBand() {
   return (
     <div className="cta-band">
+      <div className="cta-core"><AiCore small /></div>
       <p className="site-eyebrow">Free 30-Minute Call</p>
       <h2>Ready to Put Your Busywork on Autopilot?</h2>
       <p>Book a free 30-minute call. We’ll look at how your business runs today and show you what we can build to automate it.</p>

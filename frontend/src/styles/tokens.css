@@ -1,23 +1,34 @@
-/* ZeloAI design tokens — matched to reference zelo-ai-snowy.vercel.app */
-:root {
-  --bg: #FAF9F6;
-  --surface: #FFFFFF;
-  --surface-alt: #F4F1EC;
-  --ink: #111827;
-  --muted: #4B5563;
-  --muted-2: #52525B;
-  --border: #E5E2DC;
-  --border-2: #E8E4DC;
-  --orange: #FF4D00;
-  --orange-hover: #E04300;
-  --orange-tint: #FFF3EE;
-  --orange-border: #FFD8CC;
-  --blue: #2F5BFF;
-  --blue-tint: #EFF6FF;
-  --dark: #0B0F19;
-  --green: #16A34A;
-  --font-ui: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --shadow-sm: 0 1px 2px rgba(17,24,39,.05), 0 1px 3px rgba(17,24,39,.06);
-  --shadow-md: 0 8px 24px rgba(17,24,39,.08), 0 2px 6px rgba(17,24,39,.05);
-  --shadow-lg: 0 20px 48px rgba(17,24,39,.12), 0 4px 12px rgba(17,24,39,.06);
+/* Zelo cinematic tokens — LIGHT default, DARK via [data-theme="dark"].
+   Brand cream #FAF9F6 / ink / orange #FF4D00 / blue #2F5BFF.
+   --orange-text/--orange-btn are AA-safe derivatives (pure #FF4D00 ~3.1:1 fails AA text). */
+:root{
+  --bg:#FAF9F6;--surface:#FFFFFF;--surface-alt:#F4F1EC;--surface-glass:rgba(255,255,255,.74);
+  --ink:#111827;--muted:#3F4756;--muted-2:#4B5563;--border:#E0DACE;--border-2:#E8E4DC;
+  --orange:#FF4D00;--orange-hover:#A82E00;--orange-btn:#B53400;--orange-text:#A82E00;
+  --orange-tint:#FFF3EE;--orange-border:#E8A583;
+  --blue:#2F5BFF;--blue-text:#1E44CC;--blue-tint:#EFF3FF;
+  --dark:#0B0F19;--on-dark:#FFFFFF;--on-dark-muted:#C7CDD9;--green:#137333;--red:#B3261E;
+  --nav-bg:rgba(250,249,246,.88);--glow-orange:rgba(255,77,0,.32);--glow-blue:rgba(47,91,255,.28);
+  --grid-line:rgba(17,24,39,.055);
+  --font-ui:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font-display:'Space Grotesk','Inter',system-ui,sans-serif;
+  --font-mono:'JetBrains Mono',ui-monospace,SFMono-Regular,monospace;
+  --shadow-sm:0 1px 2px rgba(17,24,39,.05),0 1px 3px rgba(17,24,39,.06);
+  --shadow-md:0 8px 24px rgba(17,24,39,.08),0 2px 6px rgba(17,24,39,.05);
+  --shadow-lg:0 20px 48px rgba(17,24,39,.12),0 4px 12px rgba(17,24,39,.06);
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --bg:#050607;--surface:#0D1119;--surface-alt:#111827;--surface-glass:rgba(13,17,25,.74);
+  --ink:#F2EFE9;--muted:#C3CAD8;--muted-2:#AEB8CA;--border:#263046;--border-2:#1B2334;
+  --orange:#FF4D00;--orange-hover:#FF6A26;--orange-btn:#B53400;--orange-text:#FF9A66;
+  --orange-tint:#2A1509;--orange-border:#7A3614;
+  --blue:#2F5BFF;--blue-text:#93B0FF;--blue-tint:#0E1B45;
+  --dark:#0B0F19;--on-dark:#FFFFFF;--on-dark-muted:#C7CDD9;--green:#5BD98A;--red:#FF8A80;
+  --nav-bg:rgba(5,6,7,.84);--glow-orange:rgba(255,77,0,.55);--glow-blue:rgba(47,91,255,.50);
+  --grid-line:rgba(242,239,233,.06);
+  --shadow-sm:0 1px 2px rgba(0,0,0,.5);
+  --shadow-md:0 8px 28px rgba(0,0,0,.55);
+  --shadow-lg:0 24px 56px rgba(0,0,0,.65),0 0 42px -18px var(--glow-orange);
+  color-scheme:dark;
 }

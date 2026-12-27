@@ -32,9 +32,10 @@ function ScrollToTop() {
 function NotFound() {
   usePageMeta('Page not found — ZeloAI', 'The page you are looking for does not exist.', '/404');
   return (
-    <section className="page-hero">
+    <section className="page-hero signal-lost">
       <div className="site-wrap">
-        <p className="site-eyebrow">404</p>
+        <p className="site-eyebrow">Signal lost · 404</p>
+        <div className="signal-code" aria-hidden="true">404</div>
         <h1 style={{ maxWidth: 720 }}>This page does not exist.</h1>
         <p className="site-lede">
           The link may be old or mistyped. Head back home, or explore what ZeloAI builds for service

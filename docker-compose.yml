@@ -1,0 +1,7 @@
+services:
+  zelo-web:
+    build: .
+    container_name: zelo-web
+    ports:
+      - "8080:80"
+    restart: unless-stopped
