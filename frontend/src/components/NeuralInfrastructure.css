@@ -1,0 +1,178 @@
+/* ZELO — Neural Infrastructure persistent 3D background layer */
+
+.ni-root {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  background:
+    radial-gradient(ellipse 75% 58% at 50% 42%, rgba(22, 62, 128, 0.2), transparent 68%),
+    radial-gradient(ellipse 52% 44% at 18% 72%, rgba(255, 102, 34, 0.08), transparent 66%),
+    radial-gradient(ellipse 46% 42% at 84% 28%, rgba(44, 146, 255, 0.12), transparent 64%),
+    linear-gradient(180deg, #04070e 0%, #050a14 48%, #04070d 100%);
+  transition: background 0.55s ease;
+}
+
+:root[data-theme='light'] .ni-root {
+  background:
+    radial-gradient(ellipse 78% 60% at 50% 36%, rgba(168, 202, 244, 0.34), transparent 70%),
+    radial-gradient(ellipse 54% 46% at 82% 72%, rgba(255, 134, 72, 0.11), transparent 66%),
+    radial-gradient(ellipse 48% 42% at 16% 24%, rgba(62, 118, 210, 0.12), transparent 64%),
+    linear-gradient(180deg, #f8f6f1 0%, #f1f4f9 52%, #f5f2eb 100%);
+}
+
+.ni-canvas-host {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.ni-canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.85s ease;
+}
+
+.ni-root.is-ready .ni-canvas {
+  opacity: 1;
+}
+
+/* Static CSS architectural fallback (shown when WebGL unavailable or context lost) */
+.ni-fallback {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity 0.7s ease;
+  background-image:
+    linear-gradient(rgba(74, 148, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(74, 148, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(135deg, transparent 48%, rgba(255, 112, 42, 0.07) 49%, rgba(255, 112, 42, 0.07) 50%, transparent 51%);
+  background-size: 72px 72px, 72px 72px, 288px 288px;
+  mask-image: radial-gradient(ellipse 88% 82% at 50% 48%, rgba(0, 0, 0, 0.9), transparent 100%);
+}
+
+:root[data-theme='light'] .ni-fallback {
+  background-image:
+    linear-gradient(rgba(22, 48, 92, 0.085) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(22, 48, 92, 0.085) 1px, transparent 1px),
+    linear-gradient(135deg, transparent 48%, rgba(205, 84, 24, 0.07) 49%, rgba(205, 84, 24, 0.07) 50%, transparent 51%);
+}
+
+.ni-root.is-ready .ni-fallback {
+  opacity: 0;
+}
+
+.ni-root.is-fallback .ni-fallback {
+  opacity: 1;
+}
+
+/* Controlled atmospheric vignette / readability scrim */
+.ni-scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 82% 74% at 50% 50%, transparent 36%, rgba(3, 6, 12, 0.56) 100%),
+    linear-gradient(180deg, rgba(4, 7, 13, 0.58) 0%, transparent 18%, transparent 82%, rgba(4, 7, 13, 0.62) 100%);
+  transition: background 0.5s ease;
+}
+
+:root[data-theme='light'] .ni-scrim {
+  background:
+    radial-gradient(ellipse 84% 76% at 50% 50%, rgba(250, 249, 246, 0.08) 38%, rgba(242, 239, 232, 0.64) 100%),
+    linear-gradient(180deg, rgba(248, 246, 241, 0.68) 0%, transparent 16%, transparent 82%, rgba(245, 242, 235, 0.72) 100%);
+}
+
+/* Subtle horizontal technical scanline grain — ultra restrained */
+.ni-grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.045;
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(180, 210, 255, 0.35) 0px,
+    rgba(180, 210, 255, 0.35) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+}
+
+:root[data-theme='light'] .ni-grain {
+  opacity: 0.025;
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(16, 36, 68, 0.45) 0px,
+    rgba(16, 36, 68, 0.45) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+}
+
+/* Restrained corner technical indicator */
+.ni-telemetry {
+  position: absolute;
+  left: clamp(16px, 2.6vw, 34px);
+  bottom: clamp(14px, 2.2vh, 26px);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, monospace);
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(164, 186, 218, 0.56);
+  pointer-events: none;
+}
+
+.ni-telemetry-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #3aa8ff;
+  box-shadow: 0 0 10px rgba(58, 168, 255, 0.75);
+  transition: background-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+.ni-telemetry-sep {
+  opacity: 0.45;
+}
+
+.ni-telemetry-sector {
+  color: rgba(255, 152, 92, 0.78);
+}
+
+:root[data-theme='light'] .ni-telemetry {
+  color: rgba(24, 42, 72, 0.58);
+}
+
+:root[data-theme='light'] .ni-telemetry-dot {
+  background: #1f5fd6;
+  box-shadow: 0 0 8px rgba(31, 95, 214, 0.45);
+}
+
+:root[data-theme='light'] .ni-telemetry-sector {
+  color: rgba(181, 66, 12, 0.82);
+}
+
+@media (max-width: 820px) {
+  .ni-telemetry {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ni-canvas,
+  .ni-fallback,
+  .ni-root {
+    transition: none !important;
+  }
+}
