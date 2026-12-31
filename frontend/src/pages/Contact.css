@@ -1,0 +1,344 @@
+/* Contact page styles — theme-aware via tokens.css */
+
+.contact-hero {
+  padding: 72px 0 44px;
+}
+
+.contact-hero h1 {
+  max-width: 780px;
+}
+
+.contact-section {
+  padding: 12px 0 88px;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+  gap: 28px;
+  align-items: start;
+}
+
+/* Form card */
+.contact-form-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 34px;
+  box-shadow: var(--shadow-sm);
+}
+
+.contact-step-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.contact-step-badge {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: var(--orange-tint);
+  border: 1px solid var(--orange-border);
+  color: var(--orange-text);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.contact-step-head h2 {
+  font-size: 1.25rem;
+  line-height: 1.25;
+  margin-bottom: 4px;
+}
+
+.contact-step-head p {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+/* Date & time slots */
+.contact-days {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.contact-day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--ink);
+  border-radius: 14px;
+  padding: 11px 6px;
+  font-weight: 700;
+  font-size: 1.05rem;
+  transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease, transform 0.12s ease;
+}
+
+.contact-day small {
+  color: var(--muted-2);
+  font-weight: 600;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.contact-day:hover {
+  border-color: var(--orange);
+}
+
+.contact-day.active {
+  background: var(--orange-btn);
+  border-color: var(--orange-btn);
+  color: #fff;
+}
+
+.contact-day.active small {
+  color: #ffe3d6;
+}
+
+.contact-times {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.contact-time {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 9px 16px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease, transform 0.12s ease;
+}
+
+.contact-time:hover {
+  border-color: var(--orange);
+}
+
+.contact-time.active {
+  background: var(--orange-btn);
+  border-color: var(--orange-btn);
+  color: #fff;
+}
+
+.contact-slot-summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: var(--orange-tint);
+  border: 1px solid var(--orange-border);
+  color: var(--ink);
+  font-size: 0.9rem;
+}
+
+.contact-slot-summary svg {
+  color: var(--orange-text);
+  flex: none;
+}
+
+.contact-divider {
+  border: none;
+  border-top: 1px solid var(--border-2);
+  margin: 28px 0;
+}
+
+/* Form fields */
+.contact-field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.contact-form-card .field {
+  margin-bottom: 16px;
+}
+
+.contact-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.contact-actions .btn {
+  flex: 1;
+  justify-content: center;
+  text-align: center;
+  min-height: 48px;
+}
+
+.contact-disclaimer {
+  color: var(--muted-2);
+  font-size: 0.84rem;
+  line-height: 1.5;
+  text-align: center;
+  margin-top: 14px;
+}
+
+/* Sidebar */
+.contact-sidebar {
+  display: grid;
+  gap: 20px;
+  position: sticky;
+  top: 96px;
+}
+
+.contact-side-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 28px;
+  box-shadow: var(--shadow-sm);
+}
+
+.contact-side-card h3 {
+  font-size: 1.25rem;
+  margin-bottom: 16px;
+}
+
+.contact-agenda {
+  display: grid;
+  gap: 0;
+}
+
+.contact-agenda-item {
+  display: flex;
+  gap: 14px;
+  padding: 15px 0;
+  border-top: 1px solid var(--border-2);
+}
+
+.contact-agenda-item:first-child {
+  padding-top: 4px;
+  border-top: none;
+}
+
+.contact-agenda-item:last-child {
+  padding-bottom: 0;
+}
+
+.contact-agenda-num {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--orange-text);
+  padding-top: 2px;
+}
+
+.contact-agenda-item strong {
+  display: block;
+  font-size: 0.96rem;
+  margin-bottom: 3px;
+}
+
+.contact-agenda-item p {
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.contact-email-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  color: var(--orange-text);
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.contact-email-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.contact-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.contact-stat {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 18px 12px;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+}
+
+.contact-stat b {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+.contact-stat span {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted-2);
+  font-size: 0.82rem;
+}
+
+@media (max-width: 960px) {
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-sidebar {
+    position: static;
+  }
+}
+
+@media (max-width: 640px) {
+  .contact-form-card,
+  .contact-side-card {
+    padding: 22px 18px;
+  }
+
+  .contact-days {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .contact-field-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .contact-actions {
+    flex-direction: column;
+  }
+
+  .contact-stats {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  .contact-stat {
+    padding: 14px 8px;
+  }
+
+  .contact-stat b {
+    font-size: 1.3rem;
+  }
+}

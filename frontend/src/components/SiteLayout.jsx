@@ -6,7 +6,7 @@ import { useCinematicMotion } from './motion';
 import { CONTACT_EMAIL } from '../data/siteData';
 
 const NAV = [
-  ['/work', 'Work'],
+  // ['/work', 'Work'],
   ['/services', 'Services'],
   ['/demo', 'Live Demo'],
   ['/about', 'About'],

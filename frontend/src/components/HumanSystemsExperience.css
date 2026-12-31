@@ -1,0 +1,101 @@
+/* ZELO — Human Systems persistent 3D digital identity background (/about) */
+
+.hs-root {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  background:
+    radial-gradient(ellipse 74% 58% at 64% 34%, rgba(24, 68, 120, 0.2), transparent 68%),
+    radial-gradient(ellipse 46% 40% at 18% 72%, rgba(32, 118, 168, 0.12), transparent 64%),
+    radial-gradient(ellipse 34% 28% at 84% 74%, rgba(255, 112, 42, 0.05), transparent 62%),
+    linear-gradient(180deg, #040710 0%, #070c17 52%, #050811 100%);
+  transition: background 0.55s ease;
+}
+
+:root[data-theme='light'] .hs-root {
+  background:
+    radial-gradient(ellipse 78% 60% at 62% 34%, rgba(162, 198, 232, 0.3), transparent 70%),
+    radial-gradient(ellipse 48% 42% at 18% 72%, rgba(92, 146, 204, 0.12), transparent 64%),
+    radial-gradient(ellipse 34% 28% at 82% 28%, rgba(226, 118, 60, 0.06), transparent 62%),
+    linear-gradient(180deg, #faf9f6 0%, #eff3f8 52%, #f6f5f1 100%);
+}
+
+.hs-canvas-host {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.hs-canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+
+.hs-root.is-ready .hs-canvas {
+  opacity: 1;
+}
+
+/* Static CSS architectural fallback when WebGL is unavailable or context is lost */
+.hs-fallback {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity 0.7s ease;
+  background-image:
+    radial-gradient(ellipse 68% 52% at 52% 46%, rgba(56, 152, 206, 0.1), transparent 68%),
+    linear-gradient(rgba(110, 156, 202, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(110, 156, 202, 0.045) 1px, transparent 1px);
+  background-size: 100% 100%, 72px 72px, 72px 72px;
+  mask-image: radial-gradient(ellipse 92% 84% at 50% 48%, rgba(0, 0, 0, 0.9), transparent 100%);
+}
+
+:root[data-theme='light'] .hs-fallback {
+  background-image:
+    radial-gradient(ellipse 68% 52% at 52% 46%, rgba(24, 96, 148, 0.08), transparent 68%),
+    linear-gradient(rgba(22, 48, 86, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(22, 48, 86, 0.05) 1px, transparent 1px);
+}
+
+.hs-root.is-ready .hs-fallback {
+  opacity: 0;
+}
+
+.hs-root.is-fallback .hs-fallback {
+  opacity: 1;
+}
+
+/* Editorial edge framing preserving contrast for long-form copy and portraits */
+.hs-scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 84% 76% at 50% 48%, transparent 32%, rgba(3, 6, 13, 0.62) 100%),
+    linear-gradient(180deg, rgba(4, 7, 15, 0.52) 0%, transparent 18%, transparent 82%, rgba(4, 7, 15, 0.6) 100%);
+  transition: background 0.5s ease;
+}
+
+:root[data-theme='light'] .hs-scrim {
+  background:
+    radial-gradient(ellipse 86% 78% at 50% 48%, rgba(250, 249, 246, 0.12) 34%, rgba(235, 240, 247, 0.68) 100%),
+    linear-gradient(180deg, rgba(250, 249, 246, 0.66) 0%, transparent 18%, transparent 82%, rgba(246, 245, 241, 0.72) 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hs-root,
+  .hs-canvas,
+  .hs-fallback,
+  .hs-scrim {
+    transition: none !important;
+  }
+}
