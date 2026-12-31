@@ -17,7 +17,7 @@ const InsightDetail = lazy(() =>
 );
 const Contact = lazy(() => import('./pages/Contact').then((m) => ({ default: m.Contact })));
 const Indore = lazy(() => import('./pages/Indore').then((m) => ({ default: m.Indore })));
-const Demo = lazy(() => import('./pages/Demo').then((m) => ({ default: m.Demo })));
+const Demo = lazy(() => import('./pages/Demo').then((m) => ({ default: m.Demo || m.default })));
 const Privacy = lazy(() => import('./pages/Legal').then((m) => ({ default: m.Privacy })));
 const Terms = lazy(() => import('./pages/Legal').then((m) => ({ default: m.Terms })));
 

@@ -1,6 +1,8 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { usePageMeta } from '../components/usePageMeta';
+import { motion, useReducedMotion } from 'framer-motion';
+import { LivingAutomationGraph } from '../components/LivingAutomationGraph';
 import './Demo.css';
 
 const fmt = (n) => Math.round(n).toLocaleString('en-US');
@@ -21,6 +23,26 @@ const examples = [
   'When an invoice arrives, extract the information, check the fields and route it for approval.',
   'When a new lead comes in, understand their needs, prioritise them and prepare a follow-up.',
 ];
+
+const CARD_ENTRIES = [
+  { opacity: 0, x: -90, y: 25, rotateY: 12, scale: 0.94 },
+  { opacity: 0, y: 90, rotateX: -12, scale: 0.94 },
+  { opacity: 0, x: 90, y: 20, rotateY: -12, scale: 0.94 },
+  { opacity: 0, scale: 0.78, rotate: -5, y: 45 },
+];
+
+function RevealCard({ children, className = '', variant = 0, delay = 0 }) {
+  const reduced = useReducedMotion();
+  return <motion.div
+    className={className}
+    initial={reduced ? false : CARD_ENTRIES[variant % CARD_ENTRIES.length]}
+    whileInView={{ opacity: 1, x: 0, y: 0, rotate: 0, rotateX: 0, rotateY: 0, scale: 1 }}
+    whileHover={reduced ? undefined : { y: -5, scale: 1.008 }}
+    viewport={{ once: false, amount: 0.22, margin: '0px 0px -8% 0px' }}
+    transition={reduced ? { duration: 0 } : { type: 'spring', stiffness: 68, damping: 17, mass: 0.9, delay }}
+    style={{ transformPerspective: 1100 }}
+  >{children}</motion.div>;
+}
 
 function Slider({ label, value, min, max, step = 1, suffix = '', prefix = '', onChange, hint }) {
   return <label className="gl-field">
@@ -66,6 +88,13 @@ export function Demo() {
   };
 
   return <main className="growth-lab">
+    <LivingAutomationGraph
+      leads={leads}
+      uplift={uplift}
+      automation={automation}
+      workflowStep={active}
+      blueprintReady={blueprint}
+    />
     <section className="gl-hero">
       <div className="site-wrap gl-hero-grid">
         <div>
@@ -95,7 +124,7 @@ export function Demo() {
     <section className="gl-section" id="impact">
       <div className="site-wrap">
         <div className="gl-heading"><div><p className="site-eyebrow">01 / BUSINESS IMPACT SIMULATOR</p><h2>Put your business numbers into the equation.</h2></div><p>Use your own operating figures to explore a hypothetical improvement scenario. You control the assumptions.</p></div>
-        <div className="gl-simulator">
+        <RevealCard className="gl-simulator gl-hover-card" variant={0}>
           <div className="gl-inputs">
             <div className="gl-panel-head"><div><small>YOUR CURRENT OPERATIONS</small><h3>Configure your baseline</h3></div>
               <label className="gl-currency">Currency<select value={currency} onChange={e => setCurrency(e.target.value)}><option value="USD">USD ($)</option><option value="INR">INR (₹)</option></select></label>
@@ -123,7 +152,7 @@ export function Demo() {
             <p className="gl-caveat"><b>Important:</b> These are scenario calculations, not forecasts or guarantees. They exclude implementation fees, software costs, margins, seasonality and changes in lead quality. Actual outcomes depend on your process, data and implementation.</p>
             <Link className="btn btn-primary gl-full" to="/contact">Discuss an opportunity with Zelo ↗</Link>
           </div>
-        </div>
+        </RevealCard>
       </div>
     </section>
 
@@ -131,16 +160,16 @@ export function Demo() {
       <div className="site-wrap">
         <div className="gl-heading"><div><p className="site-eyebrow">02 / BEFORE VS. AI-ASSISTED</p><h2>Less chasing tasks. More moving business forward.</h2></div><p>See how a repetitive enquiry-handling process could be redesigned with an intelligent automation layer.</p></div>
         <div className="gl-flow-grid">
-          <div className="gl-flow-card">
+          <RevealCard className="gl-flow-card gl-hover-card" variant={0}>
             <h3><i className="manual-dot"/> Traditional process</h3>
             {['Enquiry arrives','Someone checks the message','Details are copied manually','Team decides who should respond','Follow-up depends on availability'].map((s,i)=><div className="gl-manual-step" key={s}><b>0{i+1}</b>{s}</div>)}
             <p className="gl-muted">Manual hand-offs can introduce delays and inconsistent follow-up.</p>
-          </div>
-          <div className="gl-flow-card">
+          </RevealCard>
+          <RevealCard className="gl-flow-card gl-hover-card" variant={2} delay={0.08}>
             <h3><i className="auto-dot"/> AI-assisted process</h3>
             {steps.map(([title,detail],i)=><div className={`gl-auto-step ${active >= i ? 'done' : ''}`} key={title}><b>0{i+1}</b><div><strong>{title}</strong><small>{detail}</small></div><span>{active > i ? '✓' : active === i ? '•••' : '○'}</span></div>)}
             <div className="gl-run-row"><button className="btn btn-primary" type="button" onClick={()=>setActive(active === 4 ? 0 : Math.min(4, active + 1))}>{active === 4 ? '↻ Reset simulation' : active < 0 ? '▶ Run workflow simulation' : 'Run next step →'}</button><small>Illustrative workflow · no live systems connected</small></div>
-          </div>
+          </RevealCard>
         </div>
         <p className="gl-muted gl-disclaimer">Conceptual demonstration only. A production system would be designed around your software, business rules, permissions and human approval requirements.</p>
       </div>
@@ -151,7 +180,7 @@ export function Demo() {
         <div className="gl-builder-copy"><p className="site-eyebrow">03 / DESCRIBE → DESIGN</p><h2>Tell us what slows your business down.</h2><p>Describe a repetitive process in plain language. Explore how it could be structured as an AI-assisted workflow, with clear steps and human checkpoints.</p>
           <ul><li><b>01</b> Understand the process</li><li><b>02</b> Map the automation steps</li><li><b>03</b> Keep people in control where needed</li></ul>
         </div>
-        <div className="gl-builder-card">
+        <RevealCard className="gl-builder-card gl-hover-card" variant={3}>
           <div className="gl-builder-head"><small>PROCESS DESIGN WORKSPACE</small><span>● READY</span></div>
           <label htmlFor="gl-process">What process would you like to improve?</label>
           <textarea id="gl-process" rows="5" maxLength="700" value={process} onChange={e=>{setProcess(e.target.value);setBlueprint(false);}} placeholder="Example: When a new customer contacts us, collect their requirements, check whether they are a good fit, and send the details to the right team member…"/>
@@ -163,15 +192,21 @@ export function Demo() {
             <div className="gl-human"><b>Human checkpoint</b><p>Uncertain cases, sensitive decisions and approvals should be routed to an authorised team member. Exact rules are defined during solution design.</p></div>
             <Link className="btn btn-secondary gl-full" to="/contact">Discuss this workflow with Zelo ↗</Link>
           </div>}
-        </div>
+        </RevealCard>
       </div>
     </section>
 
     <section className="gl-section gl-approach"><div className="site-wrap"><div className="gl-heading"><div><p className="site-eyebrow">04 / THE ZELO APPROACH</p><h2>We don't automate for the sake of automation.</h2></div><p>We start with the business problem, then engineer the right system around it.</p></div>
-      <div className="gl-approach-grid"><article><small>01 / IDENTIFY</small><h3>Find the friction.</h3><p>Understand where time, opportunities and operational capacity are being lost.</p></article><article><small>02 / ENGINEER</small><h3>Design the system.</h3><p>Build an architecture that fits your workflows, tools, people and business rules.</p></article><article><small>03 / IMPROVE</small><h3>Measure what matters.</h3><p>Evaluate performance against meaningful operational and commercial outcomes.</p></article></div>
+      <div className="gl-approach-grid">
+        {[
+          ['01 / IDENTIFY','Find the friction.','Understand where time, opportunities and operational capacity are being lost.'],
+          ['02 / ENGINEER','Design the system.','Build an architecture that fits your workflows, tools, people and business rules.'],
+          ['03 / IMPROVE','Measure what matters.','Evaluate performance against meaningful operational and commercial outcomes.'],
+        ].map(([eyebrow,title,body],i)=><RevealCard key={eyebrow} className="gl-approach-card gl-hover-card" variant={i} delay={i*.07}><small>{eyebrow}</small><h3>{title}</h3><p>{body}</p></RevealCard>)}
+      </div>
     </div></section>
 
-    <section className="gl-final"><div className="site-wrap"><div className="gl-final-card"><p className="site-eyebrow">LET'S ENGINEER YOUR NEXT ADVANTAGE</p><h2>Stop letting repetitive work limit your business.</h2><p>Bring us a business challenge. We'll help identify where intelligent automation can make a meaningful difference.</p><Link className="btn btn-primary" to="/contact">Request a business consultation ↗</Link><span>ZELO / BUSINESS SYSTEMS</span></div></div></section>
+    <section className="gl-final"><div className="site-wrap"><RevealCard className="gl-final-card gl-hover-card" variant={3}><p className="site-eyebrow">LET'S ENGINEER YOUR NEXT ADVANTAGE</p><h2>Stop letting repetitive work limit your business.</h2><p>Bring us a business challenge. We'll help identify where intelligent automation can make a meaningful difference.</p><Link className="btn btn-primary" to="/contact">Request a business consultation ↗</Link><span>ZELO / BUSINESS SYSTEMS</span></RevealCard></div></section>
   </main>;
 }
 

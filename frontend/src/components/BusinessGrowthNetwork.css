@@ -1,0 +1,154 @@
+/* ZELO — Business Growth Network persistent 3D background layer (/demo) */
+
+.bgn-root {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  background:
+    radial-gradient(ellipse 76% 62% at 58% 42%, rgba(20, 74, 128, 0.22), transparent 68%),
+    radial-gradient(ellipse 50% 42% at 18% 72%, rgba(40, 148, 210, 0.12), transparent 64%),
+    radial-gradient(ellipse 42% 36% at 82% 24%, rgba(255, 118, 48, 0.06), transparent 62%),
+    linear-gradient(180deg, #050a14 0%, #070e1b 50%, #050912 100%);
+  transition: background 0.55s ease;
+}
+
+:root[data-theme='light'] .bgn-root {
+  background:
+    radial-gradient(ellipse 78% 62% at 58% 38%, rgba(164, 206, 238, 0.34), transparent 70%),
+    radial-gradient(ellipse 48% 42% at 16% 74%, rgba(86, 152, 212, 0.14), transparent 64%),
+    radial-gradient(ellipse 40% 34% at 82% 24%, rgba(232, 124, 64, 0.08), transparent 62%),
+    linear-gradient(180deg, #f5f8fc 0%, #eef4fa 52%, #f4f7fb 100%);
+}
+
+.bgn-canvas-host {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.bgn-canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+
+.bgn-root.is-ready .bgn-canvas {
+  opacity: 1;
+}
+
+/* Static CSS fallback (shown if WebGL is unavailable or context lost) */
+.bgn-fallback {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity 0.7s ease;
+  background-image:
+    radial-gradient(circle at 26% 32%, rgba(80, 215, 232, 0.16) 0, transparent 22%),
+    radial-gradient(circle at 72% 48%, rgba(62, 134, 236, 0.16) 0, transparent 26%),
+    linear-gradient(rgba(80, 165, 220, 0.075) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(80, 165, 220, 0.075) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 64px 64px, 64px 64px;
+  mask-image: radial-gradient(ellipse 88% 82% at 50% 48%, rgba(0, 0, 0, 0.9), transparent 100%);
+}
+
+:root[data-theme='light'] .bgn-fallback {
+  background-image:
+    radial-gradient(circle at 26% 32%, rgba(16, 126, 160, 0.12) 0, transparent 22%),
+    radial-gradient(circle at 72% 48%, rgba(30, 88, 178, 0.12) 0, transparent 26%),
+    linear-gradient(rgba(22, 54, 96, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(22, 54, 96, 0.07) 1px, transparent 1px);
+}
+
+.bgn-root.is-ready .bgn-fallback {
+  opacity: 0;
+}
+
+.bgn-root.is-fallback .bgn-fallback {
+  opacity: 1;
+}
+
+/* Soft edge vignette keeping the network atmospheric and subtle */
+.bgn-scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 84% 76% at 50% 48%, transparent 34%, rgba(4, 8, 16, 0.56) 100%),
+    linear-gradient(180deg, rgba(4, 8, 16, 0.48) 0%, transparent 18%, transparent 82%, rgba(4, 8, 16, 0.54) 100%);
+  transition: background 0.5s ease;
+}
+
+:root[data-theme='light'] .bgn-scrim {
+  background:
+    radial-gradient(ellipse 86% 78% at 50% 48%, rgba(245, 248, 252, 0.06) 36%, rgba(235, 241, 248, 0.62) 100%),
+    linear-gradient(180deg, rgba(244, 248, 252, 0.62) 0%, transparent 18%, transparent 82%, rgba(242, 246, 251, 0.68) 100%);
+}
+
+/* Minimal corner narrative phase label (no intrusive HUD clutter) */
+.bgn-status {
+  position: absolute;
+  left: clamp(16px, 2.5vw, 32px);
+  bottom: clamp(14px, 2vh, 24px);
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, monospace);
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(164, 194, 224, 0.56);
+  pointer-events: none;
+}
+
+.bgn-status-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #50d7e8;
+  box-shadow: 0 0 10px rgba(80, 215, 232, 0.72);
+}
+
+.bgn-status-sep {
+  opacity: 0.42;
+}
+
+.bgn-status-phase {
+  color: rgba(255, 168, 114, 0.8);
+}
+
+:root[data-theme='light'] .bgn-status {
+  color: rgba(24, 46, 78, 0.58);
+}
+
+:root[data-theme='light'] .bgn-status-dot {
+  background: #0b7b99;
+  box-shadow: 0 0 8px rgba(11, 123, 153, 0.4);
+}
+
+:root[data-theme='light'] .bgn-status-phase {
+  color: rgba(178, 72, 20, 0.82);
+}
+
+@media (max-width: 820px) {
+  .bgn-status {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bgn-root,
+  .bgn-canvas,
+  .bgn-fallback,
+  .bgn-scrim {
+    transition: none !important;
+  }
+}

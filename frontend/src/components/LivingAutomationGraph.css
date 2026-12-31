@@ -1,0 +1,110 @@
+/* ZELO — Living Automation Graph persistent 3D background (/demo) */
+
+.lag-root {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  background:
+    radial-gradient(ellipse 76% 58% at 62% 40%, rgba(18, 66, 120, 0.22), transparent 68%),
+    radial-gradient(ellipse 52% 44% at 18% 66%, rgba(28, 128, 178, 0.14), transparent 64%),
+    radial-gradient(ellipse 36% 30% at 82% 72%, rgba(242, 108, 44, 0.055), transparent 62%),
+    linear-gradient(180deg, #040812 0%, #070e1b 52%, #040913 100%);
+  transition: background 0.55s ease;
+}
+
+:root[data-theme='light'] .lag-root {
+  background:
+    radial-gradient(ellipse 78% 62% at 60% 36%, rgba(154, 196, 232, 0.34), transparent 70%),
+    radial-gradient(ellipse 48% 42% at 18% 72%, rgba(88, 146, 204, 0.15), transparent 64%),
+    radial-gradient(ellipse 36% 30% at 82% 28%, rgba(226, 118, 60, 0.075), transparent 62%),
+    linear-gradient(180deg, #f6f7f9 0%, #edf2f8 52%, #f4f5f7 100%);
+}
+
+.lag-canvas-host {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.lag-canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+
+.lag-root.is-ready .lag-canvas {
+  opacity: 1;
+}
+
+/* Static CSS fallback when WebGL is unavailable or context is lost */
+.lag-fallback {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity 0.7s ease;
+  background-image:
+    radial-gradient(ellipse 64% 48% at 54% 48%, rgba(64, 184, 218, 0.12), transparent 68%),
+    repeating-linear-gradient(
+      115deg,
+      rgba(96, 168, 224, 0.045) 0px,
+      rgba(96, 168, 224, 0.045) 1px,
+      transparent 1px,
+      transparent 88px
+    );
+  mask-image: radial-gradient(ellipse 92% 84% at 50% 48%, rgba(0, 0, 0, 0.92), transparent 100%);
+}
+
+:root[data-theme='light'] .lag-fallback {
+  background-image:
+    radial-gradient(ellipse 64% 48% at 54% 48%, rgba(16, 112, 152, 0.09), transparent 68%),
+    repeating-linear-gradient(
+      115deg,
+      rgba(22, 54, 96, 0.05) 0px,
+      rgba(22, 54, 96, 0.05) 1px,
+      transparent 1px,
+      transparent 88px
+    );
+}
+
+.lag-root.is-ready .lag-fallback {
+  opacity: 0;
+}
+
+.lag-root.is-fallback .lag-fallback {
+  opacity: 1;
+}
+
+/* Soft edge framing so headings, cards, and interactive controls stay crisp */
+.lag-scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 84% 76% at 50% 48%, transparent 34%, rgba(3, 7, 14, 0.56) 100%),
+    linear-gradient(180deg, rgba(4, 8, 16, 0.48) 0%, transparent 18%, transparent 82%, rgba(4, 8, 16, 0.56) 100%);
+  transition: background 0.5s ease;
+}
+
+:root[data-theme='light'] .lag-scrim {
+  background:
+    radial-gradient(ellipse 86% 78% at 50% 48%, rgba(246, 247, 249, 0.08) 36%, rgba(232, 238, 246, 0.62) 100%),
+    linear-gradient(180deg, rgba(246, 247, 249, 0.62) 0%, transparent 18%, transparent 82%, rgba(244, 245, 247, 0.68) 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lag-root,
+  .lag-canvas,
+  .lag-fallback,
+  .lag-scrim {
+    transition: none !important;
+  }
+}
