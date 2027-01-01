@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23FF4D00'><circle cx='12' cy='12' r='9'/></svg>" />
@@ -11,7 +11,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300..800;1,14..32,300..700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
     <link rel="canonical" href="https://www.zelo.co.in/" />
     <meta name="robots" content="index, follow" />
-    <meta name="theme-color" content="#FAF9F6" />
+    <meta name="theme-color" content="#050607" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="ZeloAI" />
     <meta property="og:title" content="ZeloAI — AI Agents, Apps &amp; Ad Engines" />
@@ -53,16 +53,17 @@
     }
     </script>
       <script>
-      /* Light is the default; only a saved choice switches to dark (before paint, no flash). */
+      /* Dark is the default; only a saved choice switches to light (before paint, no flash). */
       try {
         var t = localStorage.getItem('zelo-theme');
         if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t;
-        if (document.documentElement.dataset.theme === 'dark') {
+        if (document.documentElement.dataset.theme === 'light') {
           var m = document.querySelector('meta[name="theme-color"]');
-          if (m) m.setAttribute('content', '#050607');
+          if (m) m.setAttribute('content', '#FAF9F6');
         }
       } catch (e) {}
     </script>
+    <script> (function(ss,ex){ window.ldfdr=window.ldfdr||function(){(ldfdr._q=ldfdr._q||[]).push([].slice.call(arguments));}; (function(d,s){ fs=d.getElementsByTagName(s)[0]; function ce(src){ var cs=d.createElement(s); cs.src=src; cs.async=1; fs.parentNode.insertBefore(cs,fs); }; ce('https://sc.lfeeder.com/lftracker_v1_'+ss+(ex?'_'+ex:'')+'.js'); })(document,'script'); })('3P1w24d1PrzamY5n'); </script>
   </head>
   <body>
     <div id="root"></div>
