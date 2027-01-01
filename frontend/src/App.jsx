@@ -1,5 +1,6 @@
 import { Suspense, lazy, useEffect } from 'react';
 import { BrowserRouter, Link, Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import { Analytics } from '@vercel/analytics/react';
 import { SiteLayout } from './components/SiteLayout';
 import { usePageMeta } from './components/usePageMeta';
 
@@ -54,6 +55,7 @@ export default function App() {
   return (
     <BrowserRouter>
       <ScrollToTop />
+      <Analytics />
       <Suspense fallback={<div className="site-wrap" style={{ padding: '120px 24px' }}>Loading…</div>}>
         <Routes>
           <Route element={<SiteLayout />}>
